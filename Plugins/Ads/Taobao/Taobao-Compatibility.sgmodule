@@ -1,0 +1,19 @@
+#!name=淘宝去广告 · QUIC与AMDC兼容补充
+#!desc=配合「淘宝去广告」原生 .amod 使用：仅补充原生格式无法表达的 4 条 QUIC 阻断规则与 AMDC(appkey=21380790) 明文 HTTP 拒绝（已剔除报错的 443 非 HTTPS 逻辑规则）。
+#!category=Ad Block by ai
+#!icon=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/IMG_1502.png
+#!author=杏九（原规则），本地去重与兼容修正
+#!date=2026-12-10
+# 按 Surge 兼容导入。不含 [MITM] 与 [Script]，避免与原生 .amod 发生主机声明或参数冲突。
+# 若已启用「淘宝闪购」独立模块且其已阻断 waimai-guide.ele.me 的 QUIC，可保留或按需核对优先级。
+
+[Rule]
+# 仅保留 QUIC 阻断以促使回落 TCP TLS（原 4 条 DEST-PORT=443 + NOT(HTTPS) 规则在 oixFlow 中报无效逻辑规则，已移除）
+AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,trade-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,waimai-guide.ele.me),(PROTOCOL,QUIC)),REJECT
+
+[URL Rewrite]
+# 拦截淘宝 appkey=21380790 的明文 HTTP HTTPDNS 调度（含裸 IP）；不影响支付宝等其他阿里系请求
+^https?://(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)/amdc/mobileDispatch\?.*appkey=21380790 - reject

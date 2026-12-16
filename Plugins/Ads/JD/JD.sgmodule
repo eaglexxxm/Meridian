@@ -1,0 +1,130 @@
+#!name=京东去广告与界面精简 · oixFlow v20 合并版
+#!desc=整合 JDPure v20 与 CDN Only 1018。补充订单页购物券、PLUS 权益和补贴金横幅清理，保留开屏 CDN、京东与京东外卖界面精简及三个设置开关。
+#!author=Hey-sayiwanna, RuCu6, Maasea, fmz200, luoxx, sooyaaabo, mw418, wf021325
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JD.png
+#!category=Ad Block by ai
+#!date=2026-12-13
+#!version=20
+#!arguments=顶栏保留特价:1,顶栏保留新品:0,我的保留钱包:0
+#!arguments-desc=1. 顶栏保留特价：1=首页顶栏保留「特价」（默认），0=去掉，就没有特价页\n2. 顶栏保留新品：1=首页顶栏加上「新品」，0=不要（默认）\n3. 我的保留钱包：1=京东和京东外卖「我的」页保留钱包栏（白条 / 金条 / 银行卡 / 钱包），0=去掉（默认）\n「首页」「秒送」一直保留；也可以在京东「我的 → 设置 → 去广告设置」里改
+
+[Rule]
+# oixFlow 导入会忽略两条「目标端口 443 且不是 HTTPS」的复合规则，省略这两条以免把正常 TLS 连接误拦。
+# 原有 QUIC 和 HTTPDNS 限制继续生效，basicConfig 继续由 JDPure-Core 处理。
+
+# 阻断 QUIC 与京东全系双栈/京东云 HTTPDNS（101.124.19.122 / 103.224.222.208 / 106.39.206.x / 2402:db40:5100:1011::5），防止核心网关绕过 MITM
+AND,((DOMAIN-SUFFIX,jd.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jddj.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,360buyimg.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,360buy.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,3.cn,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jdcloud.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+DOMAIN,dns.jd.com,REJECT-NO-DROP,extended-matching,pre-matching
+DOMAIN,httpdns.jdcloud.com,REJECT-NO-DROP,extended-matching,pre-matching
+IP-CIDR,101.124.19.122/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,103.224.222.208/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,106.39.206.21/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,106.39.206.25/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,106.39.206.70/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR6,2402:db40:5100:1011::5/128,REJECT-NO-DROP,no-resolve,pre-matching
+URL-REGEX,^https?:\/\/dns\.jd\.com\/,REJECT-NO-DROP
+
+# 纯广告 DSP 投放、商业曝光追踪与诊断域名秒断（保留 kepler / du.jd.com / mapi.m.jd.com 确保微信与外部优惠口令正常唤起落地页）
+DOMAIN-SUFFIX,jddebug.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,jzt.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,img-x.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,c-nfa.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,cm.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,ad.3.cn,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,bdsp.x.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,bdsp-x.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,dsp-x.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,jd.c-ptsp.com.cn,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,janapi.jd.com,REJECT-NO-DROP,pre-matching
+
+# 1018 的两个独立广告域名。诊断由上方 jddebug.com 后缀规则处理。
+DOMAIN,ads-img-x.jd.com,REJECT
+DOMAIN,ads-video-x.jd.com,REJECT
+
+# 核心业务、外链跳转与图片 CDN 直连快速通道（跳过末尾 GEOIP CN 同步 DNS 解析锁）
+DOMAIN-SUFFIX,jd.com,DIRECT
+DOMAIN-SUFFIX,jddj.com,DIRECT
+DOMAIN-SUFFIX,360buyimg.com,DIRECT
+DOMAIN-SUFFIX,360buy.com,DIRECT
+DOMAIN-SUFFIX,3.cn,DIRECT
+DOMAIN-SUFFIX,jdpay.com,DIRECT
+DOMAIN-SUFFIX,300hu.com,DIRECT
+DOMAIN-SUFFIX,healthjd.com,DIRECT
+DOMAIN-SUFFIX,jkcsjd.com,DIRECT
+DOMAIN-SUFFIX,jingxi.com,DIRECT
+
+[Header Rewrite]
+# 剥离京东 16.2+ 原生网关响应加密协商头（含 api-ai.jd.com，防止服务端返回密文导致 JSON 净化失效，触发客户端自动回退标准明文）
+^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del j-e-c
+^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del J-E-C
+^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del j-e-h
+^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del J-E-H
+# v13：不让服务器用字典压缩（content-encoding: dcb，商品详情已经在用）回包，Surge 解不开，脚本就处理不了
+^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del available-dictionary
+^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del Available-Dictionary
+
+[Map Local]
+# CDN 开屏素材返回空 200，loginType=11 沿用 1018 的 JSON 空对象。
+(?i)^https?:\/\/m[0-9]*\.360buyimg\.com\/mobilecms\/s1125x2436_jfs data-type=text data="" status-code=200
+(?i)^https?:\/\/api\.m\.jd\.com\/\?(?:[^&]*&)*loginType=11 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 主 API 的 getWidgetV1052 单独返回空 404，其他 Widget 使用下方 v19 回应。
+(?i)^https?:\/\/api\.m\.jd\.com\/client\.action\?(?:[^&]*&)*functionId=getWidgetV1052(?:[&#]|$) data-type=text data="" status-code=404
+# 1018 的四类独立推荐继续本地处理。uniformRecommend 交由 JDPure-Core 过滤。
+(?i)^https:\/\/api\.m\.jd\.com\/client\.action\?(?:[^&]*&)*functionId=(?:cartCouponRecommendGoods|intelligentRecommendSku|obtainGrowingInfo|recommendShop) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+# v14：商品曝光上报（sh.jd.com/j/…，每分钟二十来次）和广告点击计数（ccc-x.jd.com/dsp/）本地回成功，不连网
+^https?:\/\/sh\.jd\.com\/j\/ data-type=text data="{\"code\":\"0\",\"state\":\"1\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/ccc-x\.jd\.com\/dsp\/ data-type=text data="{\"state\":\"1\"}" status-code=200 header="Content-Type:application/json"
+# 京东后台高频监控日志与链路追踪上报本地 0ms 秒回合法 JSON，省电防重试
+^https?:\/\/(?:mars\.jd\.com\/log\/|uranus\.jd\.com\/log\/|saturn\.jd\.com\/log\/|perf(?:-lite)?\.m\.jd\.com\/app_monitor\/|ex\.m\.jd\.com\/exception_monitor\/|cactus\.jd\.com\/behavior_report|h5speed\.m\.jd\.com\/(?:v\d+|event)\/|cltm\.jd\.com\/event\/|anti-sdk-report\.m\.jd\.com\/|dsap\.jd\.com\/api\/v\d+\/websdk\/report|mllog\.jd\.com\/|policy\.jd\.com\/m\/log\/|sgm-w\.jd\.com\/h5|talos-transfer\.jd\.com\/upload) data-type=text data="{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=cfc_traces(?:&|$) data-type=text data="{\"result\":\"请求成功\",\"resultCode\":\"1\"}" status-code=200 header="Content-Type:application/json"
+
+# 屏蔽刷视频「看视频赚现金」活动页、广告弹窗、引导气泡、秒送冷启动气泡与底栏视频角标
+^https?:\/\/pro\.m\.jd\.com\/mall\/active\/3LdUeBmbQLYm1FK7rnv7E2tLuNLS\/ data-type=text data="" status-code=200 header="Content-Type:text/html"
+^(?!(?i:https?:\/\/api\.m\.jd\.com\/client\.action\?(?:[^&]*&)*functionId=getWidgetV1052(?:[&#]|$)))https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*)(?:&|$) data-type=text data="{\"code\":\"0\",\"subCode\":\"0\",\"isShow\":\"0\",\"msg\":\"success\",\"result\":{},\"success\":true}" status-code=200 header="Content-Type:application/json"
+
+# v5：底栏图标上轮播的「待领取 7元」「国补」角标（cornerCarousel）与底栏冒出的「直播红包雨」气泡（getBubbleInfo）
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=cornerCarousel(?:&|$) data-type=text data="{\"code\":\"0\",\"bizCode\":\"0\",\"message\":\"success\",\"data\":{\"cornerInfoList\":[]}}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=getBubbleInfo(?:&|$) data-type=text data="{\"code\":\"0\",\"result\":[]}" status-code=200 header="Content-Type:application/json"
+
+# 消息页图标靠左用的 1×1 透明图（这个地址京东上不存在，只在本地返回）
+^https?:\/\/storage\.360buyimg\.com\/jdpure\/blank\.png data-type=base64 data="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNgYGBgAAAABQABeqhXUAAAAABJRU5ErkJggg==" status-code=200 header="Content-Type:image/png"
+
+# 屏蔽首页搜索框里轮播的推广词（v7：搜索页的 hotWords / hotSearchTerms 不再拦截，避免搜索页卡住；注意：uniformRecommend 承载 0.01 元红包半屏商详页与凑单商品流，绝不可在此处清空，改由下方脚本无损去广告卡）
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=searchBoxWord(?:&|$) data-type=text data="{\"code\":\"0\",\"data\":[],\"list\":[]}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/color\.jddj\.com\/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$) data-type=text data="{\"code\":\"0\",\"result\":[]}" status-code=200 header="Content-Type:application/json"
+
+# 屏蔽底栏「最高减15」4字动效角标与购物车右侧砸金蛋悬浮挂件
+^https?:\/\/storage\.jd\.com\/appcms\/\d+homeLabel\w*\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/storage\.360buyimg\.com\/appcartsoa\/(?:client\/cart_egg_entry|datataro)\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+# v20：订单页补贴金横幅（独立推广接口）
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=obtainBffGrowingInfo(?:&|$) data-type=text data="{\"code\":0,\"data\":{\"floorList\":[]},\"success\":true,\"message\":\"success\"}" status-code=200 header="Content-Type:application/json"
+
+[Body Rewrite]
+# basicConfig 已由 JDPure-Core 统一处理，保留 1018 的购物车补充项及 lite_advertising。
+http-response-jq (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?(?:[^&]*&)*functionId=cart 'if type == "object" then (if (.cartLocationMap | type) == "object" then del(.cartLocationMap.loc_emptyCartFloor2) else . end) | del(.emptyCartRecommendFloor) else . end'
+http-response (?i)^https?:\/\/api\.m\.jd\.com\/client\.action\?(?:[^&]*&)*functionId=lite_advertising jdLiteAdvertisingVO sooyaaabo
+# 1018 的京东主 API 订单页服务广告及「我的」页推广补充。
+http-response-jq ^https:\/\/api\.m\.jd\.com\/client\.action\?(?:[^&#]*&)*functionId=myOrderInfo(?:[&#]|$) 'if type == "object" then if (.floors | type) == "array" then .floors |= map( if type == "object" then if (.data | type) == "object" then if .mId == "virtualServiceCenter" and (.data.virtualServiceCenters | type) == "array" then .data.virtualServiceCenters |= map( if type == "object" then if (.serviceList | type) == "array" then .serviceList |= map(select(if type == "object" then .serviceTitle != "精选特惠" else true end)) else . end else . end ) elif .mId == "customerServiceFloor" and (.data.moreText | type) == "string" and .data.moreText != "" then .data |= (del(.moreIcon, .moreIcon_dark) | .moreText = " ") else . end else . end else . end ) else . end else . end'
+http-response-jq ^https:\/\/api\.m\.jd\.com\/client\.action\?(?:[^&#]*&)*functionId=personinfoBusiness(?:[&#]|$) 'if type == "object" then (if (.floors | type) == "array" then .floors |= map(select(if type == "object" then .mId != "marketTNFloor" else true end)) else . end) | (if (.others | type) == "object" then if (.others.floors | type) == "array" then .others.floors |= map(select(if type == "object" then .mId != "marketTNFloor" else true end)) else . end else . end) else . end'
+
+[Script]
+# v11：只认 URL 里带 functionId 的目标接口（京东主接口、api-ai、秒送的 color.jddj.com 都算），startup / strategy 这类不带 functionId 的请求不再进脚本
+JDPure-Core = type=http-response,pattern=^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$),requires-body=1,max-size=2097152,timeout=8,engine=jsc,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/48d522c8894f43c65f80df30f1dba87c22eb8531/JD/JDPure.v20.js,script-update-interval=86400
+# v10：京东「设置 → 去广告设置」打开的本地开关页面（不连京东服务器，脚本直接返回网页；保存写进 Surge 本地存储）
+JDPure-Settings = type=http-request,pattern=^https?:\/\/pro\.m\.jd\.com\/jdpure\/,requires-body=1,max-size=65536,timeout=10,engine=jsc,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/48d522c8894f43c65f80df30f1dba87c22eb8531/JD/JDPure.v20.js,script-update-interval=86400
+# v12：H5 活动页——秒送「购物」页藏顶部两排图标；新品页只留商品流
+JDPure-H5 = type=http-response,pattern=^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/,requires-body=1,max-size=2097152,timeout=8,engine=jsc,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/48d522c8894f43c65f80df30f1dba87c22eb8531/JD/JDPure.v20.js,script-update-interval=86400
+
+[Host]
+# v14：京东随机子域名的调试探测（xxxx.jddebug.com），日志里常见 DNS 超时；直接给 0.0.0.0，App 立刻失败，不用等
+*.jddebug.com = 0.0.0.0
+
+[MITM]
+hostname = %APPEND% api.m.jd.com, beta-api.m.jd.com, api-ai.jd.com, color.jddj.com, pro.m.jd.com, h5static.m.jd.com, storage.jd.com, storage.360buyimg.com, mars.jd.com, sh.jd.com, ccc-x.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com, m*.360buyimg.com
