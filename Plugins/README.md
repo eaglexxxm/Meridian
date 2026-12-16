@@ -21,7 +21,7 @@
 |毒奶特供|Ads|[Ads/Dunai/Dunai.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/Dunai/Dunai.amod)|
 |黄果短剧|Ads|[Ads/Huangguo/Huangguo.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/Huangguo/Huangguo.amod)|
 |京东 v22 合并版|Ads|[Ads/JD/JD.sgmodule](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/JD/JD.sgmodule)|
-|拼多多|Ads|[Ads/PDD/PDD.sgmodule](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/PDD/PDD.sgmodule)|
+|拼多多 v17.1|Ads|[Ads/PDD/PDD.sgmodule](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/PDD/PDD.sgmodule)|
 |Reject-Sukka|Ads|[Ads/Reject-Sukka/Reject-Sukka.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/Reject-Sukka/Reject-Sukka.amod)|
 |RQrun|Ads|[Ads/RQrun/RQrun.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/RQrun/RQrun.amod)|
 |山姆|Ads|[Ads/SamsClub/SamsClub.sgmodule](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/SamsClub/SamsClub.sgmodule)|
@@ -53,6 +53,10 @@
 ## 京东 v22 更新（2026-12-16）
 
 - 继续沿用 JD.sgmodule 原订阅地址。保留 CDN Only 1018 增强和原兼容规则，将三个脚本统一升级为上游固定提交 `3807b8fe41e67992b203aa88c7d8272935c0b8e3` 的 JDPure.v22.js；JSC 执行方式不变。新增秒送两个 App 内开关及订单栏评价提醒清理，未做 oixFlow 真机验证。
+
+## 拼多多 v17.1 更新（2026-12-16）
+
+- 原订阅地址不变。App 模式及共用脚本升级至固定上游提交 `83c319bc7c77d5ddd8ce863bccdacd76009b153d` 的 PDDPure.v14.js。物流页普通版/长辈版由独立响应规则处理，替代本地回空，防止布局错位。保留模块模式 v4、九项参数、快递红包 jq、JSC 与此前兼容规则；未恢复不兼容条件分流。
 
 ## 既有模块
 
