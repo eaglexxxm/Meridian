@@ -1,0 +1,5 @@
+8/8 original jq vs defensive jq vs JS matching
+8/8 defensive edge cases PASS; 3/3 fail-open/no-match cases PASS
+Both plugin rule sets checked: 8 patterns, 3 MITM hosts
+quickjs-legacy: 16/16 PASS
+quickjs-emscripten: 16/16 PASS

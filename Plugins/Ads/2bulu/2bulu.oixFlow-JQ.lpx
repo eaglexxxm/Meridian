@@ -1,0 +1,26 @@
+#!name=两步路 去广告与净化 · JQ
+#!desc=基于用户提供的8条JSON响应改写规则，移除开屏/通用广告与商城广告，净化首页及个人中心。仅拦截指定API。
+#!tag=去广告
+#!system=ios
+#!date=2026-12-16
+
+[Rewrite]
+# 开屏广告
+^https:\/\/helper\.2bulu\.com\/getSplash response-body-json-jq '. as $original | try (if type == "object" then (.infos = []) else . end) catch $original'
+# 广告配置
+^https:\/\/helper\.2bulu\.com\/adConfig\/get response-body-json-jq '. as $original | try (if type == "object" then (.data = {}) else . end) catch $original'
+# 通用广告
+^https:\/\/helper\.2bulu\.com\/v\d+(?:\.\d+)*\/advert\/getUniversalAd response-body-json-jq '. as $original | try (if type == "object" then (.data = []) else . end) catch $original'
+# 入口广告配置
+^https:\/\/helper\.2bulu\.com\/getAppEntranceConfig response-body-json-jq '. as $original | try (if type == "object" then (if (.configData? | type) == "string" then .configData |= (fromjson | if type == "object" then del(.adPlatform, .adsConfig, .adIntertitialShowType, .adIntertitialDisplayedLimit, .adIntertitialDayDisplayedMaxCount, .adSplashShowTypeWhenHotStart, .showMeBaiHeAdView, .od_adsType) else error("not object") end | tojson) else . end) else . end) catch $original'
+# 首页导航净化
+^https:\/\/helper\.2bulu\.com\/v\d+(?:\.\d+)*\/home\/getNavigationBar response-body-json-jq '. as $original | try (if type == "object" then (if (.data.columns? | type) == "array" then .data.columns |= map(select(if type == "object" then (.pageType? != 6 and .pageType? != 7) else true end)) else . end) else . end) catch $original'
+# 个人中心净化
+^https:\/\/helper\.2bulu\.com\/promote\/getAppUserModule response-body-json-jq '. as $original | try (if type == "object" then (if (.data? | type) == "array" then .data |= map(select(if type == "object" then (.sort? != 2 and .name? != "我的小程序") else true end)) else . end) else . end) catch $original'
+# 商城弹窗广告
+^https:\/\/shop45920354\.m\.youzan\.com\/wscshop\/shopad\/pop-config-with-keys\.json response-body-json-jq '. as $original | try (if type == "object" then (if (.data? | type) == "array" then .data |= map(select(if type == "object" then .popType? != "pop_ad" else true end)) else . end) else . end) catch $original'
+# 商城当前广告
+^https:\/\/shop45920354\.youzan\.com\/wscshop\/shopad\/current-ad\.json response-body-json-jq '. as $original | try (if type == "object" then (.data = null) else . end) catch $original'
+
+[MITM]
+hostname = helper.2bulu.com, shop45920354.m.youzan.com, shop45920354.youzan.com

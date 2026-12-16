@@ -1,0 +1,18 @@
+#!name=两步路 去广告与净化 · JS
+#!desc=基于用户提供的8条JSON响应改写规则，移除开屏/通用广告与商城广告，净化首页及个人中心。仅拦截指定API。
+#!tag=去广告
+#!system=ios
+#!date=2026-12-16
+
+[Script]
+http-response ^https:\/\/helper\.2bulu\.com\/getSplash script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/2bulu/dist/2bulu.clean.js, requires-body=true, timeout=10, tag=开屏广告
+http-response ^https:\/\/helper\.2bulu\.com\/adConfig\/get script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/2bulu/dist/2bulu.clean.js, requires-body=true, timeout=10, tag=广告配置
+http-response ^https:\/\/helper\.2bulu\.com\/v\d+(?:\.\d+)*\/advert\/getUniversalAd script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/2bulu/dist/2bulu.clean.js, requires-body=true, timeout=10, tag=通用广告
+http-response ^https:\/\/helper\.2bulu\.com\/getAppEntranceConfig script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/2bulu/dist/2bulu.clean.js, requires-body=true, timeout=10, tag=入口广告配置
+http-response ^https:\/\/helper\.2bulu\.com\/v\d+(?:\.\d+)*\/home\/getNavigationBar script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/2bulu/dist/2bulu.clean.js, requires-body=true, timeout=10, tag=首页导航净化
+http-response ^https:\/\/helper\.2bulu\.com\/promote\/getAppUserModule script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/2bulu/dist/2bulu.clean.js, requires-body=true, timeout=10, tag=个人中心净化
+http-response ^https:\/\/shop45920354\.m\.youzan\.com\/wscshop\/shopad\/pop-config-with-keys\.json script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/2bulu/dist/2bulu.clean.js, requires-body=true, timeout=10, tag=商城弹窗广告
+http-response ^https:\/\/shop45920354\.youzan\.com\/wscshop\/shopad\/current-ad\.json script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/2bulu/dist/2bulu.clean.js, requires-body=true, timeout=10, tag=商城当前广告
+
+[MITM]
+hostname = helper.2bulu.com, shop45920354.m.youzan.com, shop45920354.youzan.com
