@@ -5,8 +5,9 @@
 #!category=Ad Block by ai
 #!icon=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/IMG_1502.png
 #!date=2026-12-16
-#!version=4
-# 原作者 Hey-sayiwanna；仅调整导入语法，不改动远程脚本。原生淘宝模块与本模块不可同时启用。
+#!version=4.1
+# 修正 Settings/Feeds 不支持的 engine=webview 参数；原作者网页存储 API 仍需真机验证。
+# 原作者 Hey-sayiwanna；仅调整导入语法，不改动远程脚本。原生淘宝模块已整合全球版主要功能；本文件仅为备用测试版，与原生版不可同时启用。
 
 [Rule]
 # 使用既有 oixFlow 兼容版的 QUIC 阻断写法；省略已知不兼容的非 HTTPS 逻辑规则。
@@ -21,9 +22,9 @@ DOMAIN,amdc.m.taobao.com,REJECT
 
 [Script]
 # 去广告设置页（我的淘宝 → 设置 → 通用设置 → 去广告设置）
-TaobaoGlobal-Settings = type=http-request,pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/heyglobal\/,requires-body=0,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v4.js,script-update-interval=86400
+TaobaoGlobal-Settings = type=http-request,pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/heyglobal\/,requires-body=0,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v4.js,script-update-interval=86400
 # 购物车 / 订单列表 / 我的淘宝底部商品推荐、闪购频道红包条与悬浮红包：请求阶段本地回空，不下载
-TaobaoGlobal-Feeds = type=http-request,pattern=^https?:\/\/(?:(?:guide-)?acs\.m\.taobao\.com(?:\.[\w.-]+)?\/gw\/mtop\.(?:ovs\.compass\.cn\.page\.ultron\.get|taobao\.wireless\.home\.awesome\.recommend)|waimai-guide\.ele\.me\/gw\/mtop\.alsc\.upp\.tbet\.floatrodassetquery)\/,requires-body=1,max-size=262144,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v4.js,script-update-interval=86400
+TaobaoGlobal-Feeds = type=http-request,pattern=^https?:\/\/(?:(?:guide-)?acs\.m\.taobao\.com(?:\.[\w.-]+)?\/gw\/mtop\.(?:ovs\.compass\.cn\.page\.ultron\.get|taobao\.wireless\.home\.awesome\.recommend)|waimai-guide\.ele\.me\/gw\/mtop\.alsc\.upp\.tbet\.floatrodassetquery)\/,requires-body=1,max-size=262144,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v4.js,script-update-interval=86400
 # 首页（全球版）与设置页入口
 TaobaoGlobal-Home = type=http-response,pattern=^https?:\/\/(?:guide-)?acs\.m\.taobao\.com(?:\.[\w.-]+)?\/gw\/mtop\.taobao\.(?:wireless\.home\.newface\.awesome\.(?:get|newget)|reborn\.mclaren\.general\.setting\.get)\/,requires-body=1,max-size=3145728,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v4.js,script-update-interval=86400
 
