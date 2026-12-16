@@ -20,7 +20,7 @@
 |数字心动|Ads|[Ads/DigitalHeart/DigitalHeart.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/DigitalHeart/DigitalHeart.amod)|
 |毒奶特供|Ads|[Ads/Dunai/Dunai.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/Dunai/Dunai.amod)|
 |黄果短剧|Ads|[Ads/Huangguo/Huangguo.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/Huangguo/Huangguo.amod)|
-|京东|Ads|[Ads/JD/JD.sgmodule](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/JD/JD.sgmodule)|
+|京东 v22 合并版|Ads|[Ads/JD/JD.sgmodule](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/JD/JD.sgmodule)|
 |拼多多|Ads|[Ads/PDD/PDD.sgmodule](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/PDD/PDD.sgmodule)|
 |Reject-Sukka|Ads|[Ads/Reject-Sukka/Reject-Sukka.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/Reject-Sukka/Reject-Sukka.amod)|
 |RQrun|Ads|[Ads/RQrun/RQrun.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/RQrun/RQrun.amod)|
@@ -49,6 +49,10 @@
 - 全球版兼容模块保留作为备用，原淘宝原生模块及兼容补充地址保持原状；两种全球版格式二选一，不要与原淘宝模块同时启用。
 - Surge 版保留上传模块规则；oixFlow 版调整已知不兼容的逻辑规则与 URL 拒绝语法。脚本、设置页及上游作者引用保留，尚未真机验证。
 - 上游：Hey-sayiwanna/Surge-Modules，TaobaoGlobal.v4.js。第三方脚本保留原地址，不重复分发。
+
+## 京东 v22 更新（2026-12-16）
+
+- 继续沿用 JD.sgmodule 原订阅地址。保留 CDN Only 1018 增强和原兼容规则，将三个脚本统一升级为上游固定提交 `3807b8fe41e67992b203aa88c7d8272935c0b8e3` 的 JDPure.v22.js；JSC 执行方式不变。新增秒送两个 App 内开关及订单栏评价提醒清理，未做 oixFlow 真机验证。
 
 ## 既有模块
 
