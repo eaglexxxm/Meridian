@@ -8,7 +8,7 @@
 - 本次不改动既有 2bulu 插件，也不搬运第三方直订、个人配置或密钥。第三方运行依赖与原作者信息保留。
 - 迁移仅做源文件与引用核验，未进行 oixFlow 真机功能测试；新模块链接与旧链接不要同时启用同一功能。
 
-## 模块（27 项）
+## 模块（29 项）
 
 |模块|分类|订阅地址|
 |---|---|---|
@@ -29,6 +29,8 @@
 |上马|Ads|[Ads/ShanghaiMarathon/ShanghaiMarathon.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/ShanghaiMarathon/ShanghaiMarathon.amod)|
 |淘宝兼容补充|Ads|[Ads/Taobao/Taobao-Compatibility.sgmodule](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/Taobao/Taobao-Compatibility.sgmodule)|
 |淘宝|Ads|[Ads/Taobao/Taobao.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/Taobao/Taobao.amod)|
+|淘宝全球版 v4（Surge）|Ads|[Ads/Taobao/Taobao-Global.sgmodule](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/Taobao/Taobao-Global.sgmodule)|
+|淘宝全球版 v4（oixFlow 兼容）|Ads|[Ads/Taobao/Taobao-Global-OixFlow.sgmodule](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/Taobao/Taobao-Global-OixFlow.sgmodule)|
 |淘宝联盟|Ads|[Ads/TaobaoAlliance/TaobaoAlliance.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/TaobaoAlliance/TaobaoAlliance.amod)|
 |淘宝闪购|Ads|[Ads/TaobaoFlash/TaobaoFlash.sgmodule](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/TaobaoFlash/TaobaoFlash.sgmodule)|
 |途虎养车|Ads|[Ads/Tuhu/Tuhu.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/Tuhu/Tuhu.amod)|
@@ -39,6 +41,12 @@
 |Siri Test5|AI|[AI/SiriLLM/SiriLLM.lpx](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/AI/SiriLLM/SiriLLM.lpx)|
 |苹果直连|Enhance|[Enhance/Apple/Apple-Direct.sgmodule](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Enhance/Apple/Apple-Direct.sgmodule)|
 |Telegram 数据中心分流|Enhance|[Enhance/Telegram/Telegram-DC.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Enhance/Telegram/Telegram-DC.amod)|
+
+## 淘宝全球版 v4（2026-12-16）
+
+- 新增独立全球版，原淘宝原生模块及兼容补充地址保持原状；两种全球版格式二选一，不要与原淘宝模块同时启用。
+- Surge 版保留上传模块规则；oixFlow 版调整已知不兼容的逻辑规则与 URL 拒绝语法。脚本、设置页及上游作者引用保留，尚未真机验证。
+- 上游：Hey-sayiwanna/Surge-Modules，TaobaoGlobal.v4.js。第三方脚本保留原地址，不重复分发。
 
 ## 既有模块
 
