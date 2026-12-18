@@ -1,0 +1,24 @@
+#!name=Apple News 双语去广告 · oixFlow 联合版 V3.2
+#!desc=Hey News v3；原文与译文对照、动态广告清理、简繁切换、微软/谷歌互备、可指定翻译策略；与苹果直连同时启用。
+#!author=Hey-sayiwanna
+#!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+#!tag=Apple
+#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png
+#!date=2026-12-18
+#!version=3.2
+
+[Argument]
+trad = select,"0","1",tag=繁体中文,desc=0 简体中文；1 繁体中文
+engine = select,"microsoft","google",tag=翻译引擎,desc=微软或谷歌优先，失败自动切换
+policy = input,"跟随规则",tag=翻译出口策略,desc=默认跟随规则，或填写代理策略组名称
+style = select,"双语精排","双语原样","双语空行","仅译文",tag=译文样式,desc=选择文章排版
+
+[Rule]
+# 广告域名由 Apple-Direct.sgmodule 提供
+AND,((DOMAIN,c.apple.news),(PROTOCOL,QUIC)),REJECT-NO-DROP
+
+[Script]
+http-response ^https?:\/\/c\.apple\.news\/(?:(?!AgEk)AgE[A-Za-z0-9_-]+|P\/1\/[^/?#]+\/imgfile(?:\?|$)) script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Enhance/Apple/AppleNewsBilingual.v3.js, requires-body=true, binary-body-mode=true, timeout=15, tag=Apple News 双语去广告, argument={trad,engine,policy,style}
+
+[Mitm]
+hostname = c.apple.news
