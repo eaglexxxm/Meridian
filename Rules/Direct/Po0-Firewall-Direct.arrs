@@ -1,0 +1,8 @@
+# Po0 Firewall API Direct · 2026-12-18
+# 2 IPv4 rules; source: po0-firewall-offset.sgmodule / w0ven/po0fw
+# Import as an ARRS routing rule set; place above general proxy and catch-all.
+name = Po0 Firewall API Direct
+routing = 1
+
+0, 43.142.1.200/32
+0, 124.221.69.228/32
