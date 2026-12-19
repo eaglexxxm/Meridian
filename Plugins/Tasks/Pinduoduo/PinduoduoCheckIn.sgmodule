@@ -4,7 +4,7 @@
 # 2026-12-19
 # 任务 JS 固定到已审查的版本，避免无感远程更新。
 [Script]
-PinduoduoCheckIn = type=http-request,pattern=^https://m\.pinduoduo\.net/proxy/api/api/brand-burberry/bybt_point/index(?:\?|$),script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/f03fc0856c87029e81103d23e2779c7850d35f14/Plugins/Tasks/Pinduoduo/PinduoduoCheckIn.js
+PinduoduoCheckIn = type=http-request,pattern=^https://m\.pinduoduo\.net/proxy/api/api/brand-burberry/bybt_point/index(?:\?|$),script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/ba3916d8521a95a80f3b28f53ef245245c957536/Plugins/Tasks/Pinduoduo/PinduoduoCheckIn.js
 
 [MITM]
 hostname = %APPEND% m.pinduoduo.net
