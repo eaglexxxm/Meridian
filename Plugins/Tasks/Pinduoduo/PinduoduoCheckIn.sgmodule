@@ -1,0 +1,10 @@
+#!name=拼多多百亿补贴打卡
+#!desc=仅限本人账户；单一打卡查询接口、本机存储、无凭证日志。另需在自动化中设置手动或每日任务。
+#!category=Tasks
+# 2026-12-19
+# 任务 JS 固定到已审查的版本，避免无感远程更新。
+[Script]
+PinduoduoCheckIn = type=http-request,pattern=^https://m\.pinduoduo\.net/proxy/api/api/brand-burberry/bybt_point/index(?:\?|$),script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/f03fc0856c87029e81103d23e2779c7850d35f14/Plugins/Tasks/Pinduoduo/PinduoduoCheckIn.js
+
+[MITM]
+hostname = %APPEND% m.pinduoduo.net
