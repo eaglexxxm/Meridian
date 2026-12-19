@@ -67,7 +67,7 @@
     const opts={url:BASE+action+'?pdduid='+encodeURIComponent(session.uid),method:'POST',headers:{
       'Accept':'application/json','Content-Type':'application/json;charset=UTF-8','Origin':ORIGIN,'Referer':PAGE,'Cookie':cookie,'p-mode':'1'
     },body:JSON.stringify(payload),opts:{redirection:false,'auto-cookie':false,'skip-cert-verify':false}};
-    if (valid(session.ua)) opts.headers['User-Agent']=session.ua;
+    if (typeof session.ua==='string'&&session.ua.length>0&&session.ua.length<=2048&&!/[\r\n]/.test(session.ua)) opts.headers['User-Agent']=session.ua;
     if (valid(session.anti)) opts.headers['anti-token']=session.anti;
     let response;
     if (typeof $task !== 'undefined' && typeof $task.fetch==='function') response=await $task.fetch(opts);
