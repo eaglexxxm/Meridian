@@ -1,0 +1,14 @@
+#!name=中国移动App去广告 · 完整兼容版
+#!desc=17个移动接口、云盘与钱包；兼容支持响应头改写的脚本引擎。与原生 AMOD 二选一，保留签到、家庭与服务通知。
+#!category=Ad Block by ai
+# 2026-12-19 | 新增接口参考 ZenMoFiShi，原 Meridian 逻辑保留。
+[Script]
+ChinaMobile-1 = type=http-request,pattern=^https://ddgksf2013\.top/__qx_chinamobile_blank__/(aigou|entertainment)(\?|$),script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/ChinaMobile/ChinaMobile.js,timeout=30
+ChinaMobile-2 = type=http-request,pattern=^https://dev\.coc\.10086\.cn/coc3/canvas/rightsmarket-h5-canvas/online/home\?([^#]*&)?channelCode=P00000008211(&|$),script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/ChinaMobile/ChinaMobile.js,timeout=30
+ChinaMobile-3 = type=http-response,pattern=^https://(?:client\.app\.coc\.10086\.cn/biz-orange/(?:DN/init/startInit|DN/bottomNavigationService/getNavigationInfo|DN/init/getNavigation|DN/homePage/getTopAreaList|DN/myPageNew/getMyPageNew|DN/mypage/getMyPageWaterFall|DN/multipleInterfaces/aggregationData|DN/homepagePopup/getSortInfo|DN/dropsAdverService/getDropsAdverNew|DN/explorePage/getAdverListNew|SHS/codeTable/getHomeCodeTableList|SHS/codeTable/getPointConfiqUration|DH/toast/august/getToast|DH/message_query/index/getLatestPushMsg|DH/msg/ph/unReadTotal|DN/searchWord/getSearchWordInfo)|apm\.app\.coc\.10086\.cn/biz-orange/(?:DN/titleBar/getMetaverse))(?=[?#]|$),requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/ChinaMobile/ChinaMobile.js,timeout=30
+ChinaMobile-4 = type=http-response,pattern=^https://ad\.mcloud\.139\.com/advertapi/adv-filter/adv-filter/AdInfoFilter/getAdInfos(?=[?#]|$),requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/ChinaMobile/ChinaMobile.js,timeout=30
+ChinaMobile-5 = type=http-response,pattern=^https://fintech\.12580life\.com/fintech/wallet/v1/floor/banner(?=[?#]|$),requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/ChinaMobile/ChinaMobile.js,timeout=30
+ChinaMobile-6 = type=http-response,pattern=^https://fintech\.12580life\.com/fintech/wallet/v1/cornerContentQuery(?=[?#]|$),requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/ChinaMobile/ChinaMobile.js,timeout=30
+
+[MITM]
+hostname = %APPEND% client.app.coc.10086.cn, apm.app.coc.10086.cn, dev.coc.10086.cn, ddgksf2013.top, ad.mcloud.139.com, fintech.12580life.com
