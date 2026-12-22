@@ -1,10 +1,15 @@
 #!name=拼多多百亿补贴打卡
-#!desc=仅限本人账户；单一打卡查询接口、本机存储、无凭证日志。另需在自动化中设置手动或每日任务。
+#!desc=仅限本人账户；跨三域名补全抓取、统一优先使用 $persistentStore、本机存储无凭证日志。另需在「设置 → 自动化」中设置手动或每日任务；若遇 QUIC/Titan 长连接绕过 MITM，请同时启用拼多多去广告（或阻断 PDD QUIC/Titan）。
 #!category=Tasks
-# 2026-12-19
-# 任务 JS 固定到已审查的版本，避免无感远程更新。
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PinDuoDuo.png
+#!date=2026-12-22
+# 1. 导入时选择 Surge 兼容；首次使用请将「自动化」客户端类型也选为 Surge，先填参数 status 核对是否共享存储。
+# 2. 推送本目录的 PinduoduoCheckIn.js 到你的 GitHub 仓库后，请将下方 3 条 script-path 更新为对应 commit 的 raw 直链。
+
 [Script]
-PinduoduoCheckIn = type=http-request,pattern=^https://m\.pinduoduo\.net/proxy/api/api/brand-burberry/bybt_point/index(?:\?|$),script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/ba3916d8521a95a80f3b28f53ef245245c957536/Plugins/Tasks/Pinduoduo/PinduoduoCheckIn.js
+PinduoduoCheckIn-m = type=http-request,pattern=^https:\/\/m\.pinduoduo\.net\/,requires-body=false,timeout=5,script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/main/Plugins/Tasks/Pinduoduo/PinduoduoCheckIn.js
+PinduoduoCheckIn-api = type=http-request,pattern=^https:\/\/api\.pinduoduo\.com\/api\/,requires-body=false,timeout=5,script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/main/Plugins/Tasks/Pinduoduo/PinduoduoCheckIn.js
+PinduoduoCheckIn-ykd = type=http-request,pattern=^https:\/\/mobile\.yangkeduo\.com\/,requires-body=false,timeout=5,script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/main/Plugins/Tasks/Pinduoduo/PinduoduoCheckIn.js
 
 [MITM]
-hostname = %APPEND% m.pinduoduo.net
+hostname = %APPEND% m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
