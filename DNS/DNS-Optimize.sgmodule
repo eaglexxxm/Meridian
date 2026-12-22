@@ -1,0 +1,100 @@
+#!name=DNS 分流优化 · Meridian
+#!desc=仅指定部分域名的解析器。阿里系与部分 Apple 直连资源走阿里 DoH，腾讯系走腾讯 DoH，B站按部分 CDN 主机分配。仅家庭网络名称使用系统解析。不更改代理出口。可与 HTTPDNS 拦截器同时启用。
+#!author=Meridian
+#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Server.png
+#!category=DNS
+#!version=1.0
+#!date=2026-12-21
+# 参考 VirgilClyne / GetSomeFries 的 DNS 模块及 fries-dns.sgmodule 定制版。
+# https://github.com/VirgilClyne/GetSomeFries
+# 仅使用 Host。未匹配域名沿用原设置，不为 Google、Apple AI、News、国际 iCloud 或特定机场节点添加规则。
+# 公网解析规则每项只指定一个 HTTPS 解析器。若某家 DoH 不通，先停用本模块对照测试。
+
+[Host]
+# 仅固定现有两家 DoH 服务的入口地址，业务域名不固定 IP。
+dns.alidns.com = 223.5.5.5, 223.6.6.6
+doh.pub = 1.12.12.12, 120.53.53.53
+
+# 家庭网络。只给内网名称设置系统解析，不添加公网路由器品牌域名。
+home.arpa = server:system
+*.home.arpa = server:system
+amplifi.lan = server:system
+mediarouter.home = server:system
+zte.home = server:system
+
+# Apple 中国区与直连 CDN。避开 mzstatic.com、icloud.com 和 ls.apple.com。
+icloud.com.cn = server:https://dns.alidns.com/dns-query
+*.icloud.com.cn = server:https://dns.alidns.com/dns-query
+icloud-content.com.cn = server:https://dns.alidns.com/dns-query
+*.icloud-content.com.cn = server:https://dns.alidns.com/dns-query
+apzones.com = server:https://dns.alidns.com/dns-query
+*.apzones.com = server:https://dns.alidns.com/dns-query
+cdn-apple.com = server:https://dns.alidns.com/dns-query
+*.cdn-apple.com = server:https://dns.alidns.com/dns-query
+
+# 阿里巴巴、淘宝和支付宝。排除共享云平台的泛域名。
+taobao.com = server:https://dns.alidns.com/dns-query
+*.taobao.com = server:https://dns.alidns.com/dns-query
+tmall.com = server:https://dns.alidns.com/dns-query
+*.tmall.com = server:https://dns.alidns.com/dns-query
+1688.com = server:https://dns.alidns.com/dns-query
+*.1688.com = server:https://dns.alidns.com/dns-query
+alicdn.com = server:https://dns.alidns.com/dns-query
+*.alicdn.com = server:https://dns.alidns.com/dns-query
+tbcache.com = server:https://dns.alidns.com/dns-query
+*.tbcache.com = server:https://dns.alidns.com/dns-query
+alipay.com = server:https://dns.alidns.com/dns-query
+*.alipay.com = server:https://dns.alidns.com/dns-query
+alipay.com.cn = server:https://dns.alidns.com/dns-query
+*.alipay.com.cn = server:https://dns.alidns.com/dns-query
+alipayobjects.com = server:https://dns.alidns.com/dns-query
+*.alipayobjects.com = server:https://dns.alidns.com/dns-query
+alipaydns.com = server:https://dns.alidns.com/dns-query
+*.alipaydns.com = server:https://dns.alidns.com/dns-query
+tb.cn = server:https://dns.alidns.com/dns-query
+*.alibaba.cn = server:https://dns.alidns.com/dns-query
+*.alibaba.com.cn = server:https://dns.alidns.com/dns-query
+*.china.alibaba.com = server:https://dns.alidns.com/dns-query
+*.alikunlun.com = server:https://dns.alidns.com/dns-query
+*.alipayeshop.com = server:https://dns.alidns.com/dns-query
+*.alipaylog.com = server:https://dns.alidns.com/dns-query
+*.alipay-eco.com = server:https://dns.alidns.com/dns-query
+*.antgroup.com = server:https://dns.alidns.com/dns-query
+*.antfin.com = server:https://dns.alidns.com/dns-query
+*.antfinancial.com = server:https://dns.alidns.com/dns-query
+*.aliyundrive.com = server:https://dns.alidns.com/dns-query
+
+# 腾讯、QQ、微信。保留原有的路由和拒绝策略。
+qq.com = server:https://doh.pub/dns-query
+*.qq.com = server:https://doh.pub/dns-query
+qpic.cn = server:https://doh.pub/dns-query
+*.qpic.cn = server:https://doh.pub/dns-query
+qlogo.cn = server:https://doh.pub/dns-query
+*.qlogo.cn = server:https://doh.pub/dns-query
+weixin.com = server:https://doh.pub/dns-query
+*.weixin.com = server:https://doh.pub/dns-query
+weixinbridge.com = server:https://doh.pub/dns-query
+*.weixinbridge.com = server:https://doh.pub/dns-query
+servicewechat.com = server:https://doh.pub/dns-query
+*.servicewechat.com = server:https://doh.pub/dns-query
+gtimg.cn = server:https://doh.pub/dns-query
+*.gtimg.cn = server:https://doh.pub/dns-query
+weiyun.com = server:https://doh.pub/dns-query
+*.weiyun.com = server:https://doh.pub/dns-query
+tencent.com = server:https://doh.pub/dns-query
+*.tencent.com = server:https://doh.pub/dns-query
+url.cn = server:https://doh.pub/dns-query
+*.idqqimg.com = server:https://doh.pub/dns-query
+*.smtcdns.com = server:https://doh.pub/dns-query
+*.smtcdns.net = server:https://doh.pub/dns-query
+
+# B站阿里云视频主机
+upos-sz-mirrorali.bilivideo.com = server:https://dns.alidns.com/dns-query
+upos-sz-mirrorali?.bilivideo.com = server:https://dns.alidns.com/dns-query
+upos-sz-mirrorali??.bilivideo.com = server:https://dns.alidns.com/dns-query
+
+# B站腾讯云视频主机。其他视频域名沿用原解析器。
+upos-sz-mirrorcos.bilivideo.com = server:https://doh.pub/dns-query
+upos-sz-mirrorcos?.bilivideo.com = server:https://doh.pub/dns-query
+upos-sz-mirrorcos??.bilivideo.com = server:https://doh.pub/dns-query
+upos-sz-upcdntx.bilivideo.com = server:https://doh.pub/dns-query
