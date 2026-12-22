@@ -1,0 +1,8 @@
+#!name=OixBridge V3.1
+#!desc=本机无敏感数据存储诊断
+#!category=Diagnostics
+[Script]
+OixBridgeV31 = type=http-request,pattern=^https://example\.com/oix-v31(?:\?|$),script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/f46cd236178042d522f31651d964e35e85f9befb/Plugins/Tools/OixBridge/OixBridgeV31.js
+
+[MITM]
+hostname = %APPEND% example.com
