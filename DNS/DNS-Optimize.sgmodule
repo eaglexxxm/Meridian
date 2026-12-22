@@ -1,9 +1,9 @@
 #!name=DNS 分流优化 · Meridian
-#!desc=仅指定部分域名的解析器。阿里系与部分 Apple 直连资源走阿里 DoH，腾讯系走腾讯 DoH，B站按部分 CDN 主机分配。仅家庭网络名称使用系统解析。不更改代理出口。可与 HTTPDNS 拦截器同时启用。
+#!desc=仅指定部分域名的解析器。阿里系与部分 Apple 直连资源走阿里 DoH，腾讯系走腾讯 DoH，B站按部分 CDN 主机分配。家庭网络名称沿用原设置。不更改代理出口。可与 HTTPDNS 拦截器同时启用。
 #!author=Meridian
 #!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Server.png
 #!category=DNS
-#!version=1.0
+#!version=1.1
 #!date=2026-12-21
 # 参考 VirgilClyne / GetSomeFries 的 DNS 模块及 fries-dns.sgmodule 定制版。
 # https://github.com/VirgilClyne/GetSomeFries
@@ -14,13 +14,6 @@
 # 仅固定现有两家 DoH 服务的入口地址，业务域名不固定 IP。
 dns.alidns.com = 223.5.5.5, 223.6.6.6
 doh.pub = 1.12.12.12, 120.53.53.53
-
-# 家庭网络。只给内网名称设置系统解析，不添加公网路由器品牌域名。
-home.arpa = server:system
-*.home.arpa = server:system
-amplifi.lan = server:system
-mediarouter.home = server:system
-zte.home = server:system
 
 # Apple 中国区与直连 CDN。避开 mzstatic.com、icloud.com 和 ls.apple.com。
 icloud.com.cn = server:https://dns.alidns.com/dns-query
