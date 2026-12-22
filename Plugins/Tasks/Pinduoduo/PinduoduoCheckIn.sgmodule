@@ -7,9 +7,9 @@
 # 2. 推送本目录的 PinduoduoCheckIn.js 到你的 GitHub 仓库后，请将下方 3 条 script-path 更新为对应 commit 的 raw 直链。
 
 [Script]
-PinduoduoCheckIn-m = type=http-request,pattern=^https:\/\/m\.pinduoduo\.net\/,requires-body=false,timeout=5,script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/main/Plugins/Tasks/Pinduoduo/PinduoduoCheckIn.js
-PinduoduoCheckIn-api = type=http-request,pattern=^https:\/\/api\.pinduoduo\.com\/api\/,requires-body=false,timeout=5,script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/main/Plugins/Tasks/Pinduoduo/PinduoduoCheckIn.js
-PinduoduoCheckIn-ykd = type=http-request,pattern=^https:\/\/mobile\.yangkeduo\.com\/,requires-body=false,timeout=5,script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/main/Plugins/Tasks/Pinduoduo/PinduoduoCheckIn.js
+PinduoduoCheckIn-m = type=http-request,pattern=^https:\/\/m\.pinduoduo\.net\/,requires-body=false,timeout=5,script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/refs/heads/r1/Plugins/Tasks/Pinduoduo/PinduoduoCheckIn.js
+PinduoduoCheckIn-api = type=http-request,pattern=^https:\/\/api\.pinduoduo\.com\/api\/,requires-body=false,timeout=5,script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/refs/heads/r1/Plugins/Tasks/Pinduoduo/PinduoduoCheckIn.js
+PinduoduoCheckIn-ykd = type=http-request,pattern=^https:\/\/mobile\.yangkeduo\.com\/,requires-body=false,timeout=5,script-path=https://raw.githubusercontent.com/eaglexxxm/Meridian/refs/heads/r1/Plugins/Tasks/Pinduoduo/PinduoduoCheckIn.js
 
 [MITM]
 hostname = %APPEND% m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
