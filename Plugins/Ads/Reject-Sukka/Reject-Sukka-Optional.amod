@@ -1,0 +1,109 @@
+#!category=Ad Block by ai
+# RULES: 84
+# 2026-12-23 独立可选补充，按完整主机名拒绝。建议先在本地副本中删去不确定的条目。
+# 与 Reject-Sukka.amod 不重复。仅在明确需要时单独导入，遇到问题请停用此模块。
+
+[Module]
+name = Reject-Sukka · 可选扩展（可能影响正常功能）
+category = Ad Block by ai
+description = 谨慎启用。可能影响支付、安全检查、安装更新、京东客服及图片、媒体播放和其他业务接口。
+
+[Routing]
+name = 可选 · 支付、风控及安全检查
+routing = 2
+5, cdn.ynuf.aliapp.org
+5, log-verify.hiaiabc.com
+5, log.avlyun.com
+5, log1.cmpassport.com
+5, mssdk.volces.com
+5, pay.sboot.cn
+5, safebrowsing.urlsec.gg.com
+
+[Routing]
+name = 可选 · 安装、设备更新和电视服务
+routing = 2
+5, api.installer.xiaomi.com
+5, cdn-plugin-sync-upgrade-juui.hismarttv.com
+5, chiq-cloud.com
+5, config.chsmarttv.com
+5, data.chsmarttv.com
+5, download.changhong.upgrade2.huan.tv
+5, downloadxml.changhong.upgrade2.huan.tv
+5, game.loveota.com
+5, service.changhong.upgrade2.huan.tv
+5, tvuser-ch.cedock.com
+5, update.lejiao.tv
+5, upgrade-update.hismarttv.com
+5, v2-api-channel-launcher.hismarttv.com
+
+[Routing]
+name = 可选 · 媒体、图片、语音和联网服务
+routing = 2
+5, alicoccdncnc-xn.inter.71edge.com
+5, alicoccdnct-xn.inter.71edge.com
+5, g-staic.ganjingworld.com
+5, g2.ganjing.world
+5, gvideo.qpic.cn
+5, heads-ak.spotify.com.edgesuite.net
+5, hpplay.cdn.cibn.cc
+5, hw-p2p-pull.video-voip.com
+5, img2.360buyimg.com
+5, live-api.hktvmall.com
+5, liveats-vod.video.ptqy.gitv.tv
+5, livewebbs2pcdn.msstatic.com
+5, mini-prog-drm.vodplayvideo.net
+5, pcdn.xmcdn.com
+5, pcdn.yximgs.com
+5, policy.video.ptqy.gitv.tv
+5, qn-cdnfile1pcdn.msstatic.com
+5, scs.openspeech.cn
+5, sdk-cache.video.ptqy.gitv.tv
+5, sdkoptedge.chinanetcenter.com
+5, sf16-static.i18n-pglstatp.com
+5, static-s.iqiyi.com
+5, stun.hitv.com
+5, t002.ottcn.com
+5, tx-p2p-pull.live-voip.com
+5, widgets.pinterest.com
+5, xycdn.com
+
+[Routing]
+name = 可选 · 业务接口、配置与待确认域名
+routing = 2
+5, 8rn1y79f02-1.algolianet.com
+5, amdcopen.m.taobao.com
+5, ap.dongdianqiu.com
+5, api-gd.hiaiabc.com
+5, api.jietuhb.com
+5, api.statsig.com
+5, business-api.tiktok.com
+5, catalog.fjwhcbsh.com
+5, chat1.jd.com
+5, cloooud.com
+5, dig.bdurl.net
+5, domain.aishengji.com
+5, drcn-weather.cloud.huawei.com
+5, engine.dcad01.com
+5, houyi.kkmh.com
+5, ipv4.kkmh.com
+5, irc.qubiankeji.com
+5, kl.67it.com
+5, ks.ferlytc.com
+5, micro-xdb.com
+5, open.kuaishouzt.com
+5, open.kwaizt.com
+5, open.snssdk.com
+5, pig.pupuapi.com
+5, sdk-ab-config.qquanquan.com
+5, sdk.cferw.com
+5, sdkapi.cloooud.com
+5, statsigapi.net
+5, syh.zybang.com
+5, szbdyd.com
+5, tnc3-aliec2.snssdk.com
+5, tnc3-alisc1.snssdk.com
+5, tnc3-alisc2.zijieapi.com
+5, tnc3-bjlgy.snssdk.com
+5, uhabo.com
+5, umini.shujupie.com
+5, xcx.dcad01.com

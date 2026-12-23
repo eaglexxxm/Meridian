@@ -1,5 +1,6 @@
 #!category=Ad Block by ai
-# RULES: 638
+# RULES: 715
+# 2026-12-23 新增 77 条精确域名，限广告投放及统计上报。
 # Source: Adblock4limbo by limbopro — https://limbopro.com/archives/12904.html
 # Source: ACL4SSR BanAD snapshot — https://github.com/ACL4SSR/ACL4SSR
 # Source: Peter Lowe’s ad server list — https://pgl.yoyo.org/adservers/
@@ -658,6 +659,83 @@ routing = 2
 10, pixel*.adswizz.com
 10, tracking.*.miui.com
 10, *.tracking.*.miui.com
+5, ad.life.360.cn
+5, ad.shenshiads.com
+5, ad.shunchangzhixing.com
+5, ad.xunkids.com
+5, adexp.chinaliftoff.io
+5, adexp.liftoff.io
+5, ads-sdk-api.ranfenghd.com
+5, ads.huantest.com
+5, adsmart.konka.com
+5, adtracker.medproad.com
+5, adui.tg.meitu.com
+5, adv-api.shenshiads.com
+5, advertising.yandex.ru
+5, adx-api.jinmo.tech
+5, adx-saas.advlion.com
+5, adx-strategy-api-cn.statisticslinks.com
+5, analytics.oceanengine.com
+5, analytics.s3.amazonaws.com
+5, analytics.woozooo.com
+5, analyticsengine.s3.amazonaws.com
+5, analyze.lemurbrowser.com
+5, api-ad-data.kajicam.com
+5, api-htp.beizi.biz
+5, api.aqyad.com
+5, aqyad.com
+5, beizi.biz
+5, bj-td-menta-01-callback.advlion.com
+5, books-analytics-events.apple.com
+5, cdn.liftoff-creatives.io
+5, click.chinaliftoff.io
+5, click.liftoff.io
+5, click4.chinaliftoff.io
+5, csjplatform.com
+5, firebaselogging-pa.googleapis.com
+5, g-adnet.hiaiabc.com
+5, googletagservices-cn.com
+5, hanlanad.com
+5, hlog.bigda.com
+5, impression-asia.chinaliftoff.io
+5, impression-asia.liftoff.io
+5, klink.volceapplog.com
+5, litchiads.com
+5, log.ireader.com
+5, logrcv.yunxish.com
+5, m-adnet.hiaiabc.com
+5, m.shenshiads.com
+5, medproad.com
+5, metrika.yandex.ru
+5, mlog.bigda.com
+5, mnqlog.ldmnq.com
+5, monitor.adxsenmeng.com
+5, mores.toponad.com
+5, notes-analytics-events.apple.com
+5, o-sdk.mediation.unity3d.com
+5, ogads-pa.clients6.google.com
+5, open-set-api.shenshiads.com
+5, openadapi.fancydsp.com
+5, qcwx.medproad.com
+5, qmlog.baertt.com
+5, rtb.adxsenmeng.com
+5, s1.cdn-sg.advlion.com
+5, sdk.aqyad.com
+5, sdk.beizi.biz
+5, sigmob.com
+5, ssp.cloooud.com
+5, syh-imp.cdnjtzy.com
+5, t-adx.52qumao.com
+5, target.ads.jihuoniao.com
+5, tdsdk.cpatrk.net
+5, trace.aqyad.com
+5, tracelog-debug.qquanquan.com
+5, tracelog-debug.yunxish.com
+5, tracker.gitee.com
+5, union-mlog.bigda.com
+5, weather-analytics-events.apple.com
+5, webstat.qiumibao.com
+5, zjres-ad.kajicam.com
 
 [MITM]
 name = 通用广告 · 本地 JSON
