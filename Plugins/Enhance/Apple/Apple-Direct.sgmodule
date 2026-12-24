@@ -1,9 +1,9 @@
 #!name=苹果直连 · iPhone 版
-#!desc=基于 v8。App Store、TestFlight、App Store Connect、Apple Music、Apple 图书和中国大陆 iCloud 按域名直连，保留原广告及归因拦截。
+#!desc=基于 v8。保留不与 Apple-AI 规则集冲突的商店、Apple Music、Apple 图书及中国大陆 iCloud 直连域名和原广告归因拦截。
 #!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png
 #!category=Ad Block by ai
-#!version=8.2
-#!date=2026-12-21
+#!version=8.3
+#!date=2026-12-24
 
 [Rule]
 # 1. 广告归因、旧 iAd 与原模块纳入的相关域名
@@ -22,42 +22,21 @@ DOMAIN,iadworkbench.apple.com,REJECT-NO-DROP,pre-matching
 DOMAIN,banners.itunes.apple.com,REJECT-NO-DROP,pre-matching
 DOMAIN,apple.comscoreresearch.com,REJECT-NO-DROP,pre-matching
 
-# 2. App Store 与商店资源下载直连（严格按精确子域名放行，不写宽泛 apple.com / itunes.apple.com 后缀）
+# 2. App Store 与商店资源下载直连（itunes.apple.com 及其子域名由 Apple-AI 策略接管）
 DOMAIN-SUFFIX,apps.apple.com,DIRECT
-DOMAIN,itunes.apple.com,DIRECT
-DOMAIN-SUFFIX,iosapps.itunes.apple.com,DIRECT
 DOMAIN-SUFFIX,testflight.apple.com,DIRECT
 DOMAIN-SUFFIX,appstoreconnect.apple.com,DIRECT
-DOMAIN,osxapps.itunes.apple.com,DIRECT
-DOMAIN,pd.itunes.apple.com,DIRECT
-DOMAIN,se-edge.itunes.apple.com,DIRECT
-DOMAIN,se.itunes.apple.com,DIRECT
-DOMAIN,se2.itunes.apple.com,DIRECT
-DOMAIN,apptrailers.itunes.apple.com,DIRECT
-DOMAIN,search.itunes.apple.com,DIRECT
-DOMAIN,su.itunes.apple.com,DIRECT
 DOMAIN,ppq.apple.com,DIRECT
-DOMAIN-SUFFIX,mzstatic.com,DIRECT
+AND,((DOMAIN-SUFFIX,mzstatic.com),(NOT,((DOMAIN-SUFFIX,apps.mzstatic.com)))),DIRECT
 DOMAIN-SUFFIX,cdn-apple.com,DIRECT
 
-# 3. Apple Music 曲库与无损音频流直连（显式排除归属 Apple TV 策略组的 tv.applemusic.com）
+# 3. Apple Music 剩余直连（排除 Apple TV 及 Apple-AI 接管的 itunes.apple.com 子域名）
 DOMAIN-SUFFIX,music.apple.com,DIRECT
 AND,((DOMAIN-SUFFIX,applemusic.com),(NOT,((DOMAIN,tv.applemusic.com)))),DIRECT
 DOMAIN-SUFFIX,blobstore.apple.com,DIRECT
-DOMAIN,aod.itunes.apple.com,DIRECT
-DOMAIN,aod-ssl.itunes.apple.com,DIRECT
-DOMAIN,audio.itunes.apple.com,DIRECT
-DOMAIN,audio-ssl.itunes.apple.com,DIRECT
-DOMAIN,mvod.itunes.apple.com,DIRECT
-DOMAIN,streamingaudio.itunes.apple.com,DIRECT
-DOMAIN,musicstatus.itunes.apple.com,DIRECT
-DOMAIN,radio.itunes.apple.com,DIRECT
-DOMAIN,radio-services.itunes.apple.com,DIRECT
-DOMAIN,radio-activity.itunes.apple.com,DIRECT
 
-# 4. Apple 图书（Books）书城与电子书下载直连（国区同步走下方云上贵州直连）
+# 4. Apple 图书剩余直连（books.itunes.apple.com 由 Apple-AI 接管，国区同步走下方云上贵州直连）
 DOMAIN-SUFFIX,books.apple.com,DIRECT
-DOMAIN,books.itunes.apple.com,DIRECT
 DOMAIN-SUFFIX,apple-ibooks.cn,DIRECT
 
 # 5. 中国区云上贵州 iCloud 与国内官网直连（国际区 icloud.com / apple-cloudkit.com 不碰，留给外层策略组）
