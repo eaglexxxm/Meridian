@@ -1,0 +1,128 @@
+# NAME: HGhub
+# GENERATED-FOR: Anywhere Routing Rule Set / OixCloud
+# UPDATED: 2026-12-24
+# SOURCE: https://github.com/poisonhs/HGhub-Plugin/tree/main/plugins
+# SCOPE: Static candidate domains from 33 plugin sources and manifest; dynamic hosts not guaranteed.
+# RULES: 110
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 109
+# DOMAIN-KEYWORD: 0
+# IPV4-CIDR: 0
+# IPV6-CIDR: 0
+# Shared CDN uses exact host only. General cloudfront.net retained in Proxy-General.
+# Place before Proxy-General when using separate routing policies. Routing is assigned in client.
+# RULESET-SHA256: 804fc2dea53abbe7453074e2297a678d932e0cc63b21844c2ed6d34cc7c9b8ee
+# SHA256 scope: ordered numeric rule lines, UTF-8 LF, final LF.
+
+name = HGhub
+
+2, 155api.com
+2, 155p261111.com
+2, 18porny.cloud
+2, 321av.art
+2, 360zy.com
+2, 360zy.tv
+2, 360zy1.com
+2, 360zy10.com
+2, 360zy3.com
+2, 360zy6.com
+2, 360zy8.com
+2, 360zy9.com
+2, 51hlws.com
+2, 591av.ws
+2, 77dpw.vip
+2, 91cg1.com
+2, 98jpg1.vip
+2, aeete.com
+2, aits1.vip
+2, bfeng11.com
+2, box.dyrs.com.de
+2, bspaawtn.cc
+2, c1.ddbbffcdn.com
+2, chengguodj.com
+2, cibn-edge-5g.1ljx.com
+2, cj.lziapi.com
+2, cycani.org
+2, cycstream.com
+1, d1vpyad429lawp.cloudfront.net
+2, dbku.tv
+2, dhvideo.cc
+2, duanju55.com
+2, fffgood.com
+2, fhapi9.com
+2, fhv2026.com
+2, hanime16.com
+2, heiliao.com
+2, hhkan1.com
+2, hl365.com
+2, hls.ohjzmm.cn
+2, huangguoai.com
+2, i1.vvmp4.com
+2, ikunzyapi.com
+2, img.picbf.com
+2, img.zqudu.com
+2, img1.wsyzy.org
+2, imgpublic.ycomesc.live
+2, iqiyizy.com
+2, iqiyizyapi.com
+2, jisuzhuiju.com
+2, jpts1.top
+2, jpxjpg11.top
+2, juzong01.me
+2, jzpic.ok1333.cn
+2, lovebox.xm0108.lol
+2, lzv34.com
+2, lzzyapi.com
+2, magicvodcdn.com
+2, mfdmgw.com
+2, micgqv.cn
+2, netflixgc.com
+2, otdfytkw.cc
+2, p.bfp261112.com
+2, p.lzp261118.com
+2, pianku.online
+2, pic.biacea.cn
+2, pic.drleao.cn
+2, pic.eanfog.cn
+2, pic.gyezbp.cn
+2, pic.mmgbaa.cn
+2, pic.qnlycc.cn
+2, pic.tuafjz.cn
+2, pic.utukdp.cn
+2, pic.zdmhyg.cn
+2, play.zoyi0lzo.com
+2, play.zqudu.com
+2, player.centercdn.top
+2, pp2.xbp261111.top
+2, qw.mkimfs.cn
+2, simg-94.vcwinford.cc
+2, t.5gcdn.xyz
+2, tangxinvlog.app
+2, tscjzy.com
+2, tyyswimg3.com
+2, tyyszywvod2.com
+2, ucjosl.cn
+2, v.fengbao14.com
+2, v.lzcdn31.com
+2, v155p.com
+2, vid.dbokutv.com
+2, vip.dytt-network.com
+2, vip.ffzy-online.com
+2, vip.ffzy-online2.com
+2, vip.ffzy-play6.com
+2, vip.ffzy-play7.com
+2, vip.ffzy-play9.com
+2, vip.ffzy-plays.com
+2, vip1.mt320.com
+2, vip1.wzzym3u8.cc
+2, vivyv.com
+2, vres.jzxjlj.com
+2, yeguodj.com
+2, yfvodcdn.com
+2, ygdj39.com
+2, yingxivod.com
+2, youzidj.com
+2, youziduanju.com
+2, zuida.xyz
+2, zuidazy.co
+2, zuidazym3u8.com

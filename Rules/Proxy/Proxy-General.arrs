@@ -2,26 +2,28 @@
 # GENERATED-FOR: Anywhere Routing Rule Set / OixCloud
 # UPDATED: 2026-12-24
 # EDITION: Classified supplemental proxy - enabled service reference exclusions
-# RULES: 5583
-# DOMAIN-SUFFIX: 5566
+# RULES: 5581
+# DOMAIN-SUFFIX: 5564
 # DOMAIN-KEYWORD: 2
 # IPV4-CIDR: 15
 # IPV6-CIDR: 0
-# PREVIOUS-RULES: 5651
+# PREVIOUS-RULES: 5583
 # ADDED: 0
-# REMOVED: 68
+# REMOVED: 2
 # EXCLUDED-CANDIDATES: 0
-# BASELINE: 2026-12-14 Proxy-General (5651 rules).
-# CHANGE: Removed 68 child suffixes covered by retained parent suffixes. Kept all keyword and IP rules.
+# BASELINE: 2026-12-24 Proxy-General (5583 rules, blob 5fd5abd76c96b86721a7e62ff10a091f4f918593).
+# CHANGE: Removed 2 domain suffix rules fully covered by HGhub.arrs; preserved all other rules.
+# Prior edition removed 68 redundant child suffixes; keyword and IP rules unchanged.
+# Partial overlap: retain cloudfront.net; HGhub has one specific CloudFront hostname. Place HGhub first.
 # DIRECT EXCLUSIONS: Direct, ChinaDomain, CN_Additional, ChinaIP, Lan, CN_Accelerated, GeoIP_CN, Geosite_CN.
-# CUSTOM EXCLUSIONS: Apple Intelligence, Google AI, Meta / Muse AI, AI Collection, PayPal, Facebook.
+# CUSTOM EXCLUSIONS: Apple Intelligence, Google AI, Meta / Muse AI, AI Collection, PayPal, Facebook, HGhub.
 # BUILTIN EXCLUSIONS: Reference: blackmatrix7 Google, Twitter, Netflix, YouTube, TikTok, OpenAI, Claude, Spotify; geosite:xai. Not verified against full installed service database.
 # Telegram General and Telegram DC regional sets are maintained separately.
 # Full domain/keyword/CIDR coverage excluded, including shared domains. Partial overlaps preserved.
 # Apple-owned exclusions from previous edition preserved. Independent sets must remain enabled.
 # Original icon payloads and rule types retained; classification is comment-only; routing omitted.
 # Previously converted exact DOMAIN rules remain suffix rules; no new exact-to-suffix changes beyond approved candidates.
-# RULESET-SHA256: e3521cc6558fa8b865214418b3ed4965ac948ac426aa524aad46353841431719
+# RULESET-SHA256: 0bc15e1a3f38090c2fe552360f530af0b6f806cfcd2dfa5d3accf79f6f494306
 # SHA256 scope: ordered numeric rule lines, UTF-8 LF, final LF.
 # SECTIONS: 48
 # SECTION INDEX:
@@ -60,11 +62,11 @@
 # 33 - Education / Government / Organizations (29)
 # 34 - Other Applications (4)
 # 35 - HentaiPark - Character and Audio (11)
-# 36 - HentaiPark - Gallery and Articles (14)
+# 36 - HentaiPark - Gallery and Articles (13)
 # 37 - HentaiPark - Comics and Images (21)
 # 38 - HentaiPark - Animation and Video (23)
 # 39 - HentaiPark - Upstream and Media (31)
-# 40 - HentaiPark - Live and Short Video (17)
+# 40 - HentaiPark - Live and Short Video (16)
 # 41 - HentaiPark - Search and Novels (10)
 # 42 - HentaiPark - Games and Catalogs (18)
 # 43 - HentaiPark - API and Dedicated Hosts (16)
@@ -999,14 +1001,13 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, risuai.net
 
 # ======================================================
-# 36 - HentaiPark - Gallery and Articles (14 rules)
+# 36 - HentaiPark - Gallery and Articles (13 rules)
 # ======================================================
 2, 155.fun
 2, 51cg1.com
 2, cosplaytele.com
 2, donmai.us
 2, gelbooru.com
-2, heiliao.com
 2, heiliao88.com
 2, mrds66.com
 2, mrdsk.com
@@ -1104,7 +1105,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, xozilla.xxx
 
 # ======================================================
-# 40 - HentaiPark - Live and Short Video (17 rules)
+# 40 - HentaiPark - Live and Short Video (16 rules)
 # ======================================================
 2, 91crdjai.com
 2, aihuangdou.com
@@ -1113,7 +1114,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, doppiocdn.org
 2, fansly.com
 2, fyptt.to
-2, huangguoai.com
 2, io12379storege.xyz
 2, koreanbj.club
 2, popkontv.com
