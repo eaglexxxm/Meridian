@@ -2,7 +2,7 @@
 # Source: https://raw.githubusercontent.com/RocM301/Apple-Rule/refs/heads/main/Apple-AI.list
 # Source: https://raw.githubusercontent.com/ddgksf2013/Filter/refs/heads/master/AppleIntelligence.list
 # Converted for oixCloud / Anywhere on 2026-11-10.
-# 2026-12-23 · 33 条规则，含 32 条域名后缀和 1 条关键词。
+# 2026-12-24 · 40 条规则，含 37 条域名后缀和 3 条关键词。
 # 沿用数字格式，2 匹配域名及其子域名，3 匹配关键词。
 # Select the outbound policy in oixCloud.
 
@@ -16,8 +16,13 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAnLElEQVR42u2deZRdVZ3v
 2, smoot.apple.com
 2, api-siri-prod.apple.com
 3, siri
+2, ropes.apple.com
+2, intelligence.apple.com
 
 # 02 Apple Relay 与第三方中继
+# 关键词补充覆盖其他同类中继域名；保留原具体域名。
+3, apple-relay
+3, apple-carry-relay
 2, apple-relay.apple.com
 2, apple-relay.cloudflare.com
 2, apple-relay.fastly-edge.com
@@ -34,9 +39,12 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAnLElEQVR42u2deZRdVZ3v
 2, mask.apple-dns.net
 2, mask-h2.icloud.com
 2, mask.icloud.com
+2, issuer.apple.com
 
 # 04 定位、iCloud 网关与诊断
 2, gspe1-ssl.ls.apple.com
+2, eligibility.apple.com
+2, gdmf.apple.com
 2, ls.apple.com
 2, wps.apple.com
 2, gateway.icloud.com
