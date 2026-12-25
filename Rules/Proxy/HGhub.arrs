@@ -4,14 +4,13 @@
 # SOURCE: https://github.com/poisonhs/HGhub-Plugin/tree/main/plugins
 # SCOPE: Static candidate domains from 33 plugin sources and manifest; dynamic hosts not guaranteed.
 # RULES: 110
-# DOMAIN: 1
-# DOMAIN-SUFFIX: 109
+# DOMAIN-SUFFIX: 110
 # DOMAIN-KEYWORD: 0
 # IPV4-CIDR: 0
 # IPV6-CIDR: 0
-# Shared CDN uses exact host only. General cloudfront.net retained in Proxy-General.
+# Shared CDN uses the specific hostname as a suffix; ARRS type 1 is IPv6 CIDR, not exact domain. General cloudfront.net retained in Proxy-General.
 # Place before Proxy-General when using separate routing policies. Routing is assigned in client.
-# RULESET-SHA256: 804fc2dea53abbe7453074e2297a678d932e0cc63b21844c2ed6d34cc7c9b8ee
+# RULESET-SHA256: 87de4ac65f8d5f659bd6553e4b296c9a7da387f4bfecb16483c25a47cffba5f1
 # SHA256 scope: ordered numeric rule lines, UTF-8 LF, final LF.
 
 name = HGhub
@@ -46,7 +45,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQBAMAAAAVaP+LAAAAMFBMVEUAAACiif+iif+i
 2, cj.lziapi.com
 2, cycani.org
 2, cycstream.com
-1, d1vpyad429lawp.cloudfront.net
+2, d1vpyad429lawp.cloudfront.net
 2, dbku.tv
 2, dhvideo.cc
 2, duanju55.com
