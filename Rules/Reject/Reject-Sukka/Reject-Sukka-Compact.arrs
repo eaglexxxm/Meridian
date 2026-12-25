@@ -1,15 +1,16 @@
 # oixFlow · Reject-Sukka-1205 Compact
-# RULES: 34999
-# TOTAL-ARRS-RULES: 34999
-# COMBINED-RULES: 35576 (Compact 34999 + Reject-Sukka.amod 577，不含可选模块及本地响应，未扣除关键词重叠)
+# RULES: 34983
+# TOTAL-ARRS-RULES: 34983
+# COMBINED-RULES: 35560 (Compact 34983 + Reject-Sukka.amod 577，不含可选模块及本地响应，未扣除关键词重叠)
+# 2026-12-25 按用户确认移除与 Proxy-General、AI-Collection 重叠的 16 条拒绝规则（13 条域名后缀、3 条关键词）。
 # 2026-12-24 移除 metrics.icloud.com，由 Apple-AI.arrs 负责分流。其他档位独立维护，请勿同时启用。
-# 保留原版规则顺序、图标、routing=2、233条关键词、569条IPv4、4条IPv6、38条覆盖候选。
+# 保留其余规则顺序、图标、routing=2、230条关键词、569条IPv4、4条IPv6；关键词覆盖的后缀候选 37 条（静态核查）。
 # 保留原先微信长连接与B站视频CDN兼容排除；3157条覆盖去重、25条配套模块去重沿用。
 # 原库中与Sukka手工规则、ACL4SSR、EasyList China、Peter Lowe镜像、AdAway对应的已有域名，以及国内域名优先保留。
 # 依据公开来源交叉收录、HaGeZi流行域名参考、EasyPrivacy及CNAME去广告证据、原库位置、明确广告标签进行排序。
 # 跨库数据为2026-12-16获取的公开文件，仅用于排序；并非原始12月5日快照，源之间可能共用数据。
 # 减载有损，未测量iOS内存或真实拦截命中率。
-# BODY-SHA256: 90d6ec08d2bd58b7bc2b7820118570f767294ac35cba0b6c95a47aba1174bfc6
+# BODY-SHA256: 175d484c6e5fab5c434164fe4be378f71c028e24769b53f07a6aa270ac3b5399
 # BASE-BODY-SHA256: a9abd022bdf79f5471c9b008383a7df16ef78257cab7ba53e1d0a11eef9c7df3
 # Source: Adblock4limbo by limbopro — https://limbopro.com/archives/12904.html
 # Source: ACL4SSR BanAD snapshot — https://github.com/ACL4SSR/ACL4SSR
@@ -2165,7 +2166,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAAlw
 2, awcecrod.com
 2, awempire.com
 2, awin1.com
-2, awstrack.me
 2, awzbijw.com
 2, ax.ifeng.com
 2, ax07in8xkr.com
@@ -2944,7 +2944,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAAlw
 2, clmbtech.com
 2, clo41zgrs.com
 2, clog.miguvideo.com
-2, cloudflareinsights.com
 2, cloudguppy.com
 2, cloudmobi.net
 2, clrstm.com
@@ -4267,7 +4266,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAAlw
 2, gnla02091qp.com
 2, go-clicks.de
 2, go-link.network
-2, go-mpulse.net
 2, go-rank.de
 2, go.10086.cn
 2, go.clickwww.com
@@ -7563,7 +7561,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAAlw
 2, seductive37.top
 2, segment-cdn.producthunt.com
 2, segment.com
-2, segment.io
 2, segmetrics.io
 2, sekindo.com
 2, selectivesummer.com
@@ -9845,7 +9842,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAAlw
 3, adsmogo
 3, adsrvmedia
 3, adsserving
-3, adsystem
 3, adwords
 3, android.bugly.qq.com
 3, ap.51y5.net
@@ -9856,7 +9852,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAAlw
 3, app.adjust
 3, applogapi.autohome.com
 3, applovin
-3, appsflyer
 3, asewlfjqwlflkew
 3, asiad.byteactivity
 3, av1.xdrig.com
@@ -9989,7 +9984,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAAlw
 3, video-cn.snssdk.com
 3, wan.sogou.com
 3, wlmonitor
-3, xiaoqiang
 3, xxshuyuan
 3, zjtoolbar
 0, 1.202.85.193/32
@@ -10380,7 +10374,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAAlw
 2, api.youtu.qq.com
 2, apilog.app.acfun.cn
 2, assets.ckjr001.com
-2, assoc-amazon.cn
 2, audit.aaa.mgtv.com
 2, baidu1.weather.com.cn
 2, baodaozhan.cn
@@ -13688,7 +13681,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAAlw
 2, advertising.com
 2, adwhirl.com
 2, aihaoduo.cn
-2, amazon-adsystem.com
 2, bfshan.cn
 2, bjxiaohua.com
 2, bsdev.cn
@@ -21024,7 +21016,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAAlw
 2, globerotate.com
 2, globulemope.cfd
 2, glomusregalia.com
-2, gloporn.com
 2, gloriaagrarianstatement.com
 2, gloriousacorn.com
 2, gloriousberry.info
@@ -22429,7 +22420,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAAlw
 2, inchestgashed.com
 2, incidentallyhorace.com
 2, incimxpfyvtty.online
-2, incloak.com
 2, includedmotley.com
 2, incomesweekend.cyou
 2, incompletesurnametransparent.com
@@ -24690,7 +24680,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAAlw
 2, mayanandiron.qpon
 2, mayanmonacha.cyou
 2, mayhemsrewind.com
-2, mayzaent.com
 2, mazameunwhole.cyou
 2, mb01.com
 2, mb102.com
@@ -32485,7 +32474,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAAlw
 2, beamanalytics.b-cdn.net
 2, cc.swiftype.com
 2, cdn-channels-pixel.ex.co
-2, cdn.usefathom.com
 2, chanalytics.merchantadvantage.com
 2, client-analytics.braintreegateway.com
 2, collect.igodigital.com
@@ -33400,7 +33388,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAAlw
 2, hoicksimban.rest
 2, hola-shopping.com
 2, hola.hk
-2, hola.org
 2, hola.ph
 2, hola.sk
 2, holacdn.com
@@ -34226,7 +34213,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAAlw
 2, xrmo8f2ji3ci4i.cfd
 2, xrzzgxgunarth.online
 2, xsph.ru
-2, xtube.com
 2, xumaqzaq.in
 2, xwuad.com
 2, xzmnwxbozpywv.site
@@ -34461,7 +34447,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAAlw
 2, data.arqiva.tv
 2, data.dbankcloud.cn
 2, data.mgtv.com
-2, data.microsoft.com
 2, data.msn.com
 2, database01p.anixe.net
 2, dataflow.bilibili.com
