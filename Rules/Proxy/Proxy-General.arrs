@@ -2,17 +2,18 @@
 # GENERATED-FOR: Anywhere Routing Rule Set / OixCloud
 # UPDATED: 2026-12-25
 # EDITION: Classified supplemental proxy - enabled service reference exclusions
-# RULES: 5577
-# DOMAIN-SUFFIX: 5561
+# RULES: 5581
+# DOMAIN-SUFFIX: 5565
 # DOMAIN-KEYWORD: 1
 # IPV4-CIDR: 15
 # IPV6-CIDR: 0
-# PREVIOUS-RULES: 5581
-# ADDED: 0
-# REMOVED: 4
+# PREVIOUS-RULES: 5577
+# ADDED: 4
+# REMOVED: 0
 # EXCLUDED-CANDIDATES: 0
-# BASELINE: 2026-12-24 Proxy-General (5581 rules, blob f30b7f879b9b0748fbb2b958bc13235af054e591).
-# CHANGE: Moved 4 Instagram rules to the unified Meta-Muse-AI.arrs; preserved all other rules.
+# BASELINE: 2026-12-25 Proxy-General (5577 rules, blob 0335ab9e8e423863a0477f5ea433d3a511a563de).
+# CHANGE: Added 4 user-supplied domain suffixes in sections 26, 28 and 44; no other rules changed.
+# Previous edition moved 4 Instagram rules to the unified Meta-Muse-AI.arrs.
 # Previous HGhub deduplication retained.
 # Prior edition removed 68 redundant child suffixes. All remaining IP rules unchanged.
 # Partial overlap: retain cloudfront.net; HGhub has one specific CloudFront hostname. Place HGhub first.
@@ -24,7 +25,7 @@
 # Apple-owned exclusions from previous edition preserved. Independent sets must remain enabled.
 # Original icon payloads and rule types retained; classification is comment-only; routing omitted.
 # Previously converted exact DOMAIN rules remain suffix rules; no new exact-to-suffix changes beyond approved candidates.
-# RULESET-SHA256: 382ba89ff54c38f33946b1e0c52d53b60ff3e609d8f2e85351060fc5dbff3f58
+# RULESET-SHA256: 9736e584ac1ab4185fb2b9e9cade5f9fe2b879e57bbb33a64866402b285696e9
 # SHA256 scope: ordered numeric rule lines, UTF-8 LF, final LF.
 # SECTIONS: 47
 # SECTION INDEX:
@@ -53,9 +54,9 @@
 # 23 - AI / Machine Learning (2)
 # 24 - GitHub (28)
 # 25 - Docker (2)
-# 26 - Developer / Software / Rule Tools (14)
+# 26 - Developer / Software / Rule Tools (15)
 # 27 - Cloud / CDN / Infrastructure (47)
-# 28 - Security / VPN / Proxy / DNS (146)
+# 28 - Security / VPN / Proxy / DNS (147)
 # 29 - Books / Comics / Reference (16)
 # 30 - News / Media / Publishing (112)
 # 31 - Shopping / Payments / Finance (18)
@@ -71,7 +72,7 @@
 # 41 - HentaiPark - Games and Catalogs (18)
 # 42 - HentaiPark - API and Dedicated Hosts (16)
 # 43 - HentaiPark - Shared Sign-in and Search (1)
-# 44 - Adult / Related Services (1350)
+# 44 - Adult / Related Services (1352)
 # 45 - Original Module - Other (11)
 # 46 - Custom - Unclassified (40)
 # 47 - General - Unclassified (3251)
@@ -560,10 +561,11 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, dockerhub.com
 
 # ======================================================
-# 26 - Developer / Software / Rule Tools (14 rules)
+# 26 - Developer / Software / Rule Tools (15 rules)
 # ======================================================
 2, anywhere-converter.dler.io
 2, anywhere-hub.chikacya.indevs.in
+2, apt.mjh.im
 2, ctmdev.com
 2, docker.com
 2, docker.io
@@ -629,7 +631,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, vod-abematv.akamaized.net
 
 # ======================================================
-# 28 - Security / VPN / Proxy / DNS (146 rules)
+# 28 - Security / VPN / Proxy / DNS (147 rules)
 # ======================================================
 2, 12vpn.com
 2, 12vpn.net
@@ -700,6 +702,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, plexvpn.pro
 2, premproxy.com
 2, privatevpn.com
+2, pronetwork.top
 2, protonvpn.com
 2, provpnaccounts.com
 2, proxynetwork.org.uk
@@ -1178,7 +1181,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, anilist.co
 
 # ======================================================
-# 44 - Adult / Related Services (1350 rules)
+# 44 - Adult / Related Services (1352 rules)
 # ======================================================
 2, 110xnxx.com
 2, 18-teen-porn.com
@@ -1692,6 +1695,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, javmost.com
 2, javmost.xyz
 2, javporn.ws
+2, javrate.com
 2, javseen.com
 2, javtiful.com
 2, javvideoporn.com
@@ -2248,6 +2252,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, tabootube.xxx
 2, takporn.com
 2, tamilsexvideos.cc
+2, tangxinvlog.pro
 2, teatroporno.com
 2, teenporngallery.net
 2, teenporntube.xxx
