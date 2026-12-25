@@ -1,7 +1,8 @@
 # oixFlow · Reject-Sukka-1205 Compact
-# RULES: 34983
-# TOTAL-ARRS-RULES: 34983
-# COMBINED-RULES: 35560 (Compact 34983 + Reject-Sukka.amod 577，不含可选模块及本地响应，未扣除关键词重叠)
+# RULES: 34982
+# TOTAL-ARRS-RULES: 34982
+# COMBINED-RULES: 35577 (Compact 34982 + Reject-Sukka.amod 595，不含可选模块及本地响应，未扣除关键词重叠)
+# 2026-12-25 依据 AWAvenue 1.7.9 / issue #222 移除 p3-tt.byteimg.com（抖音图片兼容），新增精确域名仅写入配套模块。
 # 2026-12-25 按用户确认移除与 Proxy-General、AI-Collection 重叠的 16 条拒绝规则（13 条域名后缀、3 条关键词）。
 # 2026-12-24 移除 metrics.icloud.com，由 Apple-AI.arrs 负责分流。其他档位独立维护，请勿同时启用。
 # 保留其余规则顺序、图标、routing=2、230条关键词、569条IPv4、4条IPv6；关键词覆盖的后缀候选 37 条（静态核查）。
@@ -10,7 +11,7 @@
 # 依据公开来源交叉收录、HaGeZi流行域名参考、EasyPrivacy及CNAME去广告证据、原库位置、明确广告标签进行排序。
 # 跨库数据为2026-12-16获取的公开文件，仅用于排序；并非原始12月5日快照，源之间可能共用数据。
 # 减载有损，未测量iOS内存或真实拦截命中率。
-# BODY-SHA256: 175d484c6e5fab5c434164fe4be378f71c028e24769b53f07a6aa270ac3b5399
+# BODY-SHA256: e3dfb8ed4c0c7758d15c437fdcde98305cea663a1db670b0727cd28bc71de9ec
 # BASE-BODY-SHA256: a9abd022bdf79f5471c9b008383a7df16ef78257cab7ba53e1d0a11eef9c7df3
 # Source: Adblock4limbo by limbopro — https://limbopro.com/archives/12904.html
 # Source: ACL4SSR BanAD snapshot — https://github.com/ACL4SSR/ACL4SSR
@@ -6508,7 +6509,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAAlw
 2, p2plog.douyucdn.cn
 2, p2pupdate.gamedl.qq.com
 2, p2pupgrade.gamedl.qq.com
-2, p3-tt.byteimg.com
 2, p3p.sogou.com
 2, p3p.yahoo.com
 2, p43c4oysmb.com
