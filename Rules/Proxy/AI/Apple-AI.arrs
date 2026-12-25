@@ -2,7 +2,7 @@
 # Source: https://raw.githubusercontent.com/RocM301/Apple-Rule/refs/heads/main/Apple-AI.list
 # Source: https://raw.githubusercontent.com/ddgksf2013/Filter/refs/heads/master/AppleIntelligence.list
 # Converted for oixCloud / Anywhere on 2026-11-10.
-# 2026-12-24 · 40 条规则，含 37 条域名后缀和 3 条关键词。
+# 2026-12-25 · 39 条规则，含 36 条域名后缀和 3 条关键词。
 # 沿用数字格式，2 匹配域名及其子域名，3 匹配关键词。
 # Select the outbound policy in oixCloud.
 
@@ -65,7 +65,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAnLElEQVR42u2deZRdVZ3v
 2, mesu.apple.com
 2, gs-loc-cn.apple.com
 
-# 06c iCloud 网关、设置与内容
+# 06c iCloud 网关与设置
+# icloud-content.com 属于通用 iCloud 服务，默认不强制代理；需要时可单独补回。
 2, p150-acsegateway.icloud.com
 2, setup.icloud.com
-2, icloud-content.com
