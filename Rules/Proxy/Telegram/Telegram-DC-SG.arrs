@@ -1,5 +1,6 @@
 # Telegram / Turrit 数据中心区域分流 · 2026-12-14
-# RULES: 4
+# 2026-12-26：并入 2001:b28:f23c::/48（AS44907，原误置 EU）。
+# RULES: 5
 # 地区映射依据用户提供的方案；并非 Telegram 官方完整地理映射。
 # 导入后手动选择 SG 策略组。内置 Telegram 设为 Default，停用旧 Turrit 数据中心规则。
 # 保留内置 Telegram 规则作为兜底（包括 2a0a:f280::/32 的其余范围）。
@@ -15,4 +16,5 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 0, 91.108.56.0/23
 0, 149.154.168.0/22
 # IPv6
+1, 2001:b28:f23c::/48
 1, 2001:b28:f23f::/48
