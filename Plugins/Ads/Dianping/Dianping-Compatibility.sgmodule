@@ -1,0 +1,8 @@
+#!name = 大众点评兼容补充（QUIC）
+#!desc = 配合 Dianping.amod 使用：拒绝点评 QUIC/mquic 流量，迫使回落 HTTPS 以便 MITM 精简生效。上游 DEST-PORT/NOT HTTPS 逻辑规则 oixFlow 判无效，已舍弃。
+#!author = Meridian（上游 xingjiu29/Dianping，SummerSun）
+#!icon = https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.png
+
+[Rule]
+AND,((DOMAIN-SUFFIX,dianping.com),(DOMAIN-KEYWORD,mquic-)),REJECT
+AND,((DOMAIN-SUFFIX,dianping.com),(PROTOCOL,QUIC)),REJECT
