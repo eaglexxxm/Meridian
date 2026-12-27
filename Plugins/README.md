@@ -8,7 +8,7 @@
 - 本次不改动既有 2bulu 插件，也不搬运第三方直订、个人配置或密钥。第三方运行依赖与原作者信息保留。
 - 迁移仅做源文件与引用核验，未进行 oixFlow 真机功能测试；新模块链接与旧链接不要同时启用同一功能。
 
-## 模块（32 项）
+## 模块（33 项）
 
 |模块|分类|订阅地址|
 |---|---|---|
@@ -17,6 +17,7 @@
 |高德地图|Ads|[Ads/Amap/Amap.sgmodule](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/Amap/Amap.sgmodule)|
 |中国移动|Ads|[Ads/ChinaMobile/ChinaMobile.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/ChinaMobile/ChinaMobile.amod)|
 |携程|Ads|[Ads/Ctrip/Ctrip.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/Ctrip/Ctrip.amod)|
+|财新|Ads|[Ads/Caixin/Caixin.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/Caixin/Caixin.amod)|
 |大众点评|Ads|[Ads/Dianping/Dianping.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/Dianping/Dianping.amod)|
 |大众点评兼容补充|Ads|[Ads/Dianping/Dianping-Compatibility.sgmodule](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/Dianping/Dianping-Compatibility.sgmodule)|
 |数字心动|Ads|[Ads/DigitalHeart/DigitalHeart.amod](https://raw.githubusercontent.com/eaglexxxm/Meridian/r1/Plugins/Ads/DigitalHeart/DigitalHeart.amod)|
