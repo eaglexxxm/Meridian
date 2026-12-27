@@ -1,7 +1,7 @@
 #!category=Ad Block by ai
 # Meridian · 2026-12-27 新增 · oixFlow / Anywhere 原生模块
 # 合并 zhiaon 财新去广告（2026-12-21）与 caixin-surge 的去广告部分；响应脚本按 Servant9527/RuCu6 逻辑手写内嵌。
-# gg/apollo/logstat/promote.caixin.com 已在 Reject-Sukka.amod 拒绝，本模块补 dolphin 及接口级清理。
+# gg/apollo/logstat/promote/dolphin.caixin.com 域名拒绝与接口级清理均在本模块（2026-12-27 自 Reject-Sukka.amod 移入）。
 # HTTPS 需启用 MITM 和脚本。
 [Module]
 name = 财新去广告
@@ -15,6 +15,14 @@ name = 财新广告域名
 routing = 2
 5, dolphin.caixin.com
 10, *.dolphin.caixin.com
+5, apollo.caixin.com
+10, *.apollo.caixin.com
+5, logstat.caixin.com
+10, *.logstat.caixin.com
+5, promote.caixin.com
+10, *.promote.caixin.com
+5, gg.caixin.com
+10, *.gg.caixin.com
 
 [MITM]
 name = 财新接口清理
