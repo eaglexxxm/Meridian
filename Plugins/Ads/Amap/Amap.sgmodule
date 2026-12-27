@@ -1,4 +1,4 @@
-#!name=高德地图 · amap-2 与 v6 增补版
+#!name=高德地图 · amap-2 与 v7 增补版
 #!desc=在 amap-2 增强版上补充 Hey 高德 v6 的实时开屏、搜索和路线推广及首页、打车和我的页清理；含启动提速与首页卡片脚本（v5 防「探索本地」闪现、v6 去重「设置家/单位」）。
 #!author=mulanshan, ddgksf2013, Hey-sayiwanna（本地适配）
 #!category=Ad Block by ai
@@ -9,12 +9,12 @@
 #!arguments-desc=- 清理明确广告：[true, false]，默认 true；清理开屏广告、消息盒子营销通知、首页广告卡、地图推荐气泡、顶部广告横幅与搜索热词推广\n- 精简周边与出行推广：[true, false]，默认 false；开启后额外精简首页 pull3/活动运营卡与足迹推广横幅(afootprint)及打车页券包、横幅和推荐卡\n- 高德HTTPDNS策略：[REJECT, DIRECT]，默认 REJECT；仅在 User-Agent 为 AMap* 时阻断 amdc.m.taobao.com 直连 IP 调度，完全不影响淘宝/支付宝\n- 墨鱼深度精简：[true, false]，默认 false；开启后按附件白名单精简首页与我的，清空指定消息入口，并清除新接口中四类已知任务、活动和动态卡片，可能隐藏非广告卡片和通知\n\n地图瓦片、定位、导航、路线规划、天气/通勤/常去地点、打车订单、账号和素材资源不拦截。
 #!system=ios
 #!requirement=CORE_VERSION>=20 && SYSTEM = 'iOS'
-#!date=2026-12-26
+#!date=2026-12-27
 
 # 增补来源 ddgksf2013/amap V1.0.34
 # https://raw.githubusercontent.com/ddgksf2013/Scripts/master/amap.js
 # Hey 高德 v4 增补来源 https://github.com/Hey-sayiwanna/Surge-Modules/blob/4bde752e00142a5386d2505251812b41c8631924/Amap/AmapPure.v4.js
-# 2026-12-26 并入 Hey 高德 v6（脚本 v7）：启动提速规则 + 首页 home_qs 脚本；Core 部分已由下方 jq 覆盖，不重复引入。来源 https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/Amap
+# 2026-12-26 并入 Hey 高德 v6（脚本 v7）；2026-12-27 并入 v7（脚本 v8）：我的页去掉 CommonActivityCard 活动横幅：启动提速规则 + 首页 home_qs 脚本；Core 部分已由下方 jq 覆盖，不重复引入。来源 https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/Amap
 
 [Rule]
 # 启动提速（Hey v6）：阿里内网地址（3D 小模型），外网连不上、每次启动干等 → 立刻拒绝
@@ -39,7 +39,7 @@ http-response-jq ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/faas\/amap-navigation\/m
 http-response-jq ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/promotion-web\/resource\/home(?:\?.*)?$ 'def keep_vip($key): if (.[$key] | type) == "array" then .[$key] |= map(select(. == "vip")) else . end; select(type == "object" and ("{{{精简周边与出行推广}}}" == "true")) | select(.error == null or .error == false or .error == 0 or .error == "") | select(.success != false) | select(any(.. | numbers; abs > 9007199254740991) | not) | . as $original | if (.data | type) == "object" then .data |= (if (.banner | type) == "object" and (.banner.data | type) == "object" then .banner.data |= (if (.banner | type) == "array" then .banner |= map(select(type == "object" and .banner_type == "vip")) else . end | if (.config | type) == "object" then .config |= (keep_vip("first") | keep_vip("second") | keep_vip("third")) else . end) else . end) else . end | select(. != $original)'
 http-response-jq ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/promotion-web\/resource(?:\?.*)?$ 'def clear_popups: if (.popup_list | type) == "array" then .popup_list = [] else . end; select(type == "object" and ("{{{精简周边与出行推广}}}" == "true")) | select(.error == null or .error == false or .error == 0 or .error == "") | select(.success != false) | select(any(.. | numbers; abs > 9007199254740991) | not) | . as $original | if (.data | type) == "object" then .data |= (if (.popup | type) == "object" then .popup |= (clear_popups | if (.dataList | type) == "array" then .dataList |= map(if type == "object" and (.protocol | type) == "object" then .protocol |= clear_popups else . end) else . end) else . end) else . end | select(. != $original)'
 http-response-jq ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/boss\/car\/order\/content_info(?:\?.*)?$ 'def clear_list($key): if (.[$key] | type) == "object" and (.[$key].dataList | type) == "array" then .[$key].dataList = [] else . end; select(type == "object" and ("{{{精简周边与出行推广}}}" == "true")) | select(.error == null or .error == false or .error == 0 or .error == "") | select(.success != false) | select(any(.. | numbers; abs > 9007199254740991) | not) | . as $original | if (.data | type) == "object" then .data |= ((if (.lubanData | type) == "object" then .lubanData |= (with_entries(if .key == "skin" or .key == "beforeOrderPopup" or .key == "benefitsCard" then .value = null else . end) | clear_list("popup") | clear_list("banner")) else . end) | if (.matrixData | type) == "object" then .matrixData |= clear_list("c3DiversionCard") else . end) else . end | select(. != $original)'
-http-response-jq ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaasv3(?:\?.*)?$ 'def known_task($key): if ($key | type) != "string" then false else ($key | test("^(MineMemberRecommendTaskCard|UserCircleCard|PopularActivitiesCard|ContentCenterFeedCard)")) end; select(type == "object" and ("{{{墨鱼深度精简}}}" == "true")) | select(.error == null or .error == false or .error == 0 or .error == "") | select(.success != false) | select(any(.. | numbers; abs > 9007199254740991) | not) | . as $original | if (.data | type) == "object" then .data |= (if (.cardList | type) == "array" then .cardList |= map(select(if type != "object" then true else (known_task(.dataType) or known_task(.dataKey)) | not end)) else . end) else . end | select(. != $original)'
+http-response-jq ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaasv3(?:\?.*)?$ 'def known_task($key): if ($key | type) != "string" then false else ($key | test("^(MineMemberRecommendTaskCard|UserCircleCard|PopularActivitiesCard|CommonActivityCard|ContentCenterFeedCard)")) end; select(type == "object" and ("{{{墨鱼深度精简}}}" == "true")) | select(.error == null or .error == false or .error == 0 or .error == "") | select(.success != false) | select(any(.. | numbers; abs > 9007199254740991) | not) | . as $original | if (.data | type) == "object" then .data |= (if (.cardList | type) == "array" then .cardList |= map(select(if type != "object" then true else (known_task(.dataType) or known_task(.dataKey)) | not end)) else . end) else . end | select(. != $original)'
 
 [Map Local]
 # 明显广告/归因接口，返回空对象或空响应即可；避免对天气、导航、搜索主业务做整接口拦截。
@@ -60,7 +60,7 @@ http-response-jq ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/shield\/dsp\/profile\/in
 
 [Script]
 # 首页卡片推送流（Hey 脚本 v7）：去打车卡、天气/优惠券双列卡、扫街榜信息流，留「设置家/单位/常去地点」；含 v5 空回应缓存回放与 v6 去重。
-AmapPure-Home = type=http-response,pattern=^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs(?:\?|$),requires-body=1,max-size=2097152,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v7.js,script-update-interval=86400
+AmapPure-Home = type=http-response,pattern=^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs(?:\?|$),requires-body=1,max-size=2097152,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v8.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% m5.amap.com, m5-zb.amap.com, m5-x.amap.com, m6.amap.com, awaken.amap.com, amap-aos-info-nogw.amap.com, ai.amap.com
