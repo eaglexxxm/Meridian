@@ -3,7 +3,7 @@
 #!author=可莉🅥, VirgilClyne, Meridian
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/HTTPDNS.png
 #!category=DNS
-#!date=2026-12-21
+#!date=2026-12-28
 # 基于 HTTPDNS 拦截器（2026-10-02）和 dns-4（2026-12-21）。
 # 来源 https://hub.kelee.one 和 https://github.com/luestr/ProxyResource
 # 按 Meridian Reject-Sukka 36000 (c81da5b) / 35625 (a69f30b) 去重。请使用规则模式，核对生效顺序。
@@ -94,6 +94,46 @@ IP-CIDR,116.85.2.41/32,REJECT,no-resolve
 IP-CIDR,116.85.3.39/32,REJECT,no-resolve
 IP-CIDR,123.207.209.142/32,REJECT,no-resolve
 IP-CIDR,139.199.240.84/32,REJECT,no-resolve
+
+# 2026-12-27 并入上游恢复版新增：11 个非关键词 HTTPDNS 域名、23 个 IP、amdc IP 形式 mobileDispatch。
+DOMAIN,dns.weibo.cn,REJECT
+DOMAIN,doh.iqiyi.com,REJECT
+DOMAIN,doh.ptqy.gitv.tv,REJECT
+DOMAIN,dotserver.douyucdn.cn,REJECT
+DOMAIN,hd.xiaojukeji.com,REJECT
+DOMAIN,hdns.ksyun.com,REJECT
+DOMAIN,resolver.msg.xiaomi.net,REJECT
+DOMAIN,serveraddr.service.kugou.com,REJECT
+DOMAIN,tp2p.kg.qq.com,REJECT
+DOMAIN,twns.p2ptun.qq.com,REJECT
+DOMAIN,apidns.kwd.inkuai.com,REJECT
+IP-CIDR,101.124.19.122/32,REJECT,no-resolve
+IP-CIDR,103.224.222.208/32,REJECT,no-resolve
+IP-CIDR,103.41.167.237/32,REJECT,no-resolve
+IP-CIDR,115.236.121.195/32,REJECT,no-resolve
+IP-CIDR,115.236.121.51/32,REJECT,no-resolve
+IP-CIDR,118.89.204.198/32,REJECT,no-resolve
+IP-CIDR,119.29.29.98/32,REJECT,no-resolve
+IP-CIDR,119.29.29.99/32,REJECT,no-resolve
+IP-CIDR,123.151.54.50/32,REJECT,no-resolve
+IP-CIDR,180.76.76.200/32,REJECT,no-resolve
+IP-CIDR,186.76.76.200/32,REJECT,no-resolve
+IP-CIDR,203.119.206.8/32,REJECT,no-resolve
+IP-CIDR,39.97.128.148/32,REJECT,no-resolve
+IP-CIDR,39.97.130.51/32,REJECT,no-resolve
+IP-CIDR,42.187.182.106/32,REJECT,no-resolve
+IP-CIDR,42.187.182.123/32,REJECT,no-resolve
+IP-CIDR,42.187.184.154/32,REJECT,no-resolve
+IP-CIDR,42.81.232.18/32,REJECT,no-resolve
+IP-CIDR,59.111.239.61/32,REJECT,no-resolve
+IP-CIDR,59.111.239.62/32,REJECT,no-resolve
+IP-CIDR,81.71.61.216/32,REJECT,no-resolve
+IP-CIDR,203.107.1.0/24,REJECT,no-resolve
+IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,REJECT,no-resolve
+IP-CIDR6,2402:4e00:1900:1700:0:9554:1ad9:c3a/128,REJECT,no-resolve
+IP-CIDR6,2402:db40:5100:1011::5/128,REJECT,no-resolve
+IP-CIDR6,240e:928:1400:10::25/128,REJECT,no-resolve
+URL-REGEX,^http:\/\/(?:47\.246\.103\.(?:9|10)|59\.82\.113\.(?:10|219))\/amdc\/mobileDispatch,REJECT
 
 [Map Local]
 # 保留原插件的四个空字典响应与两个 404 响应。
